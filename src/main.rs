@@ -1,55 +1,24 @@
 
-
 use macroquad::prelude::*;
 
 
-// i (int)
-// f (float)
-// u (unsinged int)
-
-/// # Main
-///
-/// # Du stinkst
-fn main() {
-    println!("KILL YOURSELF!");
-    int_add(534365432,5832);
+#[macroquad::main("monarque")]
+async fn main() {
+    loop {
+        // === Setup ===
+        clear_background(BLACK);
 
 
-}
+        // === Logic ===
+        draw_rectangle(100.0, 100.0, 4.0, 4.0, WHITE);
 
 
-// rechnen funktion schreiben um 2 int zu addieren
-
-fn int_add(a: i32, b: i32) -> i32 {
-
-    let tmp = a + b;
-    println!("a+b = {tmp}");
-    tmp
-
-}
-
-fn divide(a: i32, b: i32) -> i32 {
-    if b == 0 {
-        panic!("Division durch Null!");
+        // === Next Frame ===
+        next_frame().await;
     }
-    a / b
 }
 
-#[cfg(test)]
-mod tests{
-    use super::*;
-    #[test]
-    fn add_test_2_valid_numbers(){
-        assert_eq!(int_add(2, 2), 4);
-    }
 
-    #[test]
-    #[should_panic]
-    fn test_divide_by_zero() {
-        divide(10, 0); // Muss abstürzen -> Test ist grün
-    }
-
-}
 
 
 
