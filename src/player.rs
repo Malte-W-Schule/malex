@@ -8,8 +8,6 @@ pub struct Player {
     speed: f32,
     base_speed: f32,
     health: i32,
-
-
 }
 
 

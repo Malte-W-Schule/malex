@@ -1,6 +1,9 @@
 
 use macroquad::prelude::*;
 
+use crate::particles::particle::Particle;
+
+
 /// # Pixel Spark
 ///
 /// - `x`: x coordinate
@@ -54,13 +57,18 @@ impl PixelSpark {
         }
     }
 
-    pub fn update(&mut self){
-        self.x += self.vx;
-        self.y += self.vy;
-    }
 
-    pub fn draw(&mut self){
+}
+
+
+
+impl Particle for PixelSpark {
+    fn draw(&self){
         draw_rectangle(self.x, self.y, 5.0,5.0, self.color);
     }
 
+    fn update(&mut self){
+        self.x += self.vx;
+        self.y += self.vy;
+    }
 }

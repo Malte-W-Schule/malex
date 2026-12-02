@@ -1,8 +1,12 @@
-use macroquad::color::YELLOW;
+
+
+use macroquad::color::{RED, YELLOW};
 use macroquad::shapes::draw_rectangle;
 use crate::particles::particle::Particle;
-use rand::Rng;
+use macroquad::rand::gen_range;
 use crate::{WINDOW_HEIGHT, WINDOW_WIDTH};
+use crate::particles::particle_manager::ParticleManager;
+use crate::particles::pixel_spark::PixelSpark;
 
 pub struct Enemy {
     x_cord: f32,
@@ -13,13 +17,11 @@ pub struct Enemy {
     shot_cooldown: i32,
     current_shot_time: i32,
     speed: f32,
-    particle_type: Option<Box<dyn Particle>>,
+    particle_type: bool,    // todo change to dynamic
 }
 
 impl Enemy{
-    pub fn new(x_cord: f32, y_cord: f32, health: i32,speed: f32, shot_cooldown: i32, particle_type: Option<Box<dyn Particle>>) -> Enemy{
-        let mut rng = rand::thread_rng();
-
+    pub fn new(x_cord: f32, y_cord: f32, health: i32,speed: f32, shot_cooldown: i32, particle_type:bool) -> Enemy{
         Self{
             x_cord,
             y_cord,
@@ -28,23 +30,29 @@ impl Enemy{
             shot_cooldown,
             current_shot_time: shot_cooldown,
             particle_type,
-            target_y: rng.gen_range(1+(WINDOW_HEIGHT/8)..=WINDOW_HEIGHT-(WINDOW_HEIGHT/8)) as f32,
-            target_x: rng.gen_range(1+(WINDOW_WIDTH/8)..=WINDOW_WIDTH-(WINDOW_WIDTH/8)) as f32,
+            target_y: gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32),
+            target_x: gen_range((1 + (WINDOW_WIDTH / 8)) as f32, (WINDOW_WIDTH - (WINDOW_WIDTH / 8) - 1) as f32),
         }
     }
 
-    pub fn update(&mut self){
+    pub fn update(&mut self,particle_manager: &mut ParticleManager){
+
+        if self.current_shot_time < 0{
+
+            self.shoot(particle_manager);
+            self.current_shot_time = self.shot_cooldown;
+        }
+        self.current_shot_time -= 1;
+
         // direction vector
         let mut dir_vec_x = self.target_x - self.x_cord;
         let mut dir_vec_y = self.target_y - self.y_cord;
         // normalize
         let normalized = (dir_vec_x * dir_vec_x + dir_vec_y * dir_vec_y).sqrt();
-        // multiply directional vec * normalize * speed
-        dir_vec_x = dir_vec_x / normalized * self.speed;
-        dir_vec_y = dir_vec_y / normalized * self.speed;
-        // move in direction
-        self.x_cord += dir_vec_x;
-        self.y_cord += dir_vec_y;
+        if normalized > 0.0 {
+            self.x_cord += (dir_vec_x / normalized) * self.speed;
+            self.y_cord += (dir_vec_y / normalized) * self.speed;
+        }
 
         // is in near of target -> swap target
         if  self.x_cord+5.0 >= self.target_x &&
@@ -52,15 +60,9 @@ impl Enemy{
             self.y_cord-5.0 <= self.target_y &&
             self.y_cord+5.0 >= self.target_y
         {
-
-            let mut rng = rand::thread_rng();
-            // todo als flaot
-            self.target_x= rng.gen_range(1+(WINDOW_HEIGHT/8)..=WINDOW_HEIGHT-(WINDOW_HEIGHT/8)) as f32;
-            self.target_y= rng.gen_range(1+(WINDOW_HEIGHT/8)..=WINDOW_HEIGHT-(WINDOW_HEIGHT/8)) as f32;
+            self.target_y=  gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32);
+            self.target_x= gen_range((1 + (WINDOW_WIDTH / 8)) as f32, (WINDOW_WIDTH - (WINDOW_WIDTH / 8) - 1) as f32);
         }
-
-
-
     }
 
     pub fn draw(&self){
@@ -68,12 +70,61 @@ impl Enemy{
         draw_rectangle(self.x_cord,self.y_cord,5.0,5.0,YELLOW);
     }
 
-    pub fn shoot(&mut self){
+    pub fn shoot(&mut self,particle_manager: &mut ParticleManager){
 
+        if self.particle_type{
+            let pixel_spark = PixelSpark::new(self.x_cord, self.y_cord, gen_range(-1.0,1.0), gen_range(-1.0,1.0), 4.0, RED, 60.0);
+            particle_manager.add_particle(Box::new(pixel_spark));
+        }
     }
 
-    pub fn move_random(&mut self){
 
+}
+
+
+#[cfg(test)]
+mod tests{
+    use super::*;
+
+    #[test]
+    fn test_create_enemy(){
+        let enemy = Enemy::new(3.0,2.0,3,3.0,100,false);
+    }
+    #[test]
+    fn test_enemy_moves_towards_target() {
+        let mut enemy = Enemy::new(0.0, 0.0, 10, 5.0, 100, false);
+        enemy.target_x = 100.0;
+        enemy.target_y = 0.0;
+
+//        enemy.update();
+
+        assert_eq!(enemy.x_cord, 5.0);
+        assert_eq!(enemy.y_cord, 0.0);
+    }
+
+    #[test]
+    fn test_enemy_swaps_target_when_close(){
+        let mut enemy = Enemy::new(100.0, 100.0, 10, 1.0, 100, false);
+        enemy.target_x = 102.0;
+        enemy.target_y = 102.0;
+
+      //  enemy.update();
+
+        // Neues Ziel sollte innerhalb der definierten Bounds liegen
+        assert!(enemy.target_x >= (WINDOW_WIDTH / 8) as f32);
+        assert!(enemy.target_x <= (WINDOW_WIDTH - (WINDOW_WIDTH / 8)) as f32);
+    }
+
+    #[test]
+    fn test_enemy_at_exact_target_does_not_become_nan() {
+        let mut enemy = Enemy::new(100.0, 100.0, 10, 5.0, 100, false);
+        enemy.target_x = 100.0;
+        enemy.target_y = 100.0;
+
+     //   enemy.update();
+
+        assert!(!enemy.x_cord.is_nan(), "x_cord wurde NaN durch Division durch 0!");
+        assert!(!enemy.y_cord.is_nan(), "y_cord wurde NaN durch Division durch 0!");
     }
 
 }

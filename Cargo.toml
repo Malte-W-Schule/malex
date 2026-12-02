@@ -8,6 +8,5 @@ default-run = "malex"
 [dependencies]
 macroquad = "0.4"
 
-rand = "0.8"   # random lib
 
 

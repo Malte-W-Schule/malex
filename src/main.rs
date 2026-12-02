@@ -1,5 +1,7 @@
 
+
 use macroquad::prelude::*;
+use macroquad::rand::gen_range;
 
 // === Imports ===
 mod enemys;
@@ -9,9 +11,11 @@ mod player;
 use crate::player::Player;
 
 mod particles;
-use particles::particle::ParticleManager;
-use particles::pixel_spark::PixelSpark;
 
+use particles::particle::Particle;
+use particles::particle_manager::ParticleManager;
+use particles::pixel_spark::PixelSpark;
+use crate::enemys::enemy_manager::EnemyManager;
 // === Main ===
 
 pub const WINDOW_WIDTH: i32 = 1280;
@@ -32,12 +36,26 @@ async fn main() {
 
     // === Setup ===
 
-    // Enemy:
-    let mut first_enemy = Enemy::new(200.0,400.0,3,1.0,100,None);
-    let mut second_enemy = Enemy::new(200.0,400.0,3,1.0,100,None);
+    // Enemy-Manager
+    let mut enemy_manager = EnemyManager::new();
+
+    // add 10 enemys
+    for _ in 0..10{
+
+        let enemy = Enemy::new(
+            gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32) ,
+            gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32),
+            3,
+            gen_range(0.5, 1.0),
+            100,
+            true
+        );
+        enemy_manager.add_enemy(enemy);
+    }
+
 
     // Player
-    let mut player = Player::new(200.0, 200.0,50.0,3);
+    let mut player = Player::new(200.0, 200.0,2.0,3);
 
     // particles
     let mut particle_manager = ParticleManager::new();
@@ -71,15 +89,15 @@ async fn main() {
         player.move_player(x*scale,y*scale);
 
         // enemy
-        first_enemy.update();
-        second_enemy.update();
+        enemy_manager.update(&mut particle_manager);
+        particle_manager.update();
 
 
         // === Draw ===
         // player
         player.draw();
-        first_enemy.draw();
-        second_enemy.draw();
+        enemy_manager.draw();
+        particle_manager.draw();
 
 
 

@@ -1,4 +1,4 @@
 
 
 pub mod enemy;
-mod enemy_manager;
+pub mod enemy_manager;
