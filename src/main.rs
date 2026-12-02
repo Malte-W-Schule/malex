@@ -3,7 +3,7 @@ use macroquad::prelude::*;
 
 // === Imports ===
 mod enemys;
-use enemys::default_enemy::Enemy;
+use enemys::enemy::Enemy;
 
 mod player;
 use crate::player::Player;
@@ -33,7 +33,8 @@ async fn main() {
     // === Setup ===
 
     // Enemy:
-    let mut first_enemy = Enemy::new(200.0,400.0,3,20.0,100,None);
+    let mut first_enemy = Enemy::new(200.0,400.0,3,1.0,100,None);
+    let mut second_enemy = Enemy::new(200.0,400.0,3,1.0,100,None);
 
     // Player
     let mut player = Player::new(200.0, 200.0,50.0,3);
@@ -71,12 +72,14 @@ async fn main() {
 
         // enemy
         first_enemy.update();
+        second_enemy.update();
 
 
         // === Draw ===
         // player
         player.draw();
         first_enemy.draw();
+        second_enemy.draw();
 
 
 

@@ -34,16 +34,6 @@ impl Enemy{
     }
 
     pub fn update(&mut self){
-        // richtungsvector berechnen
-        // addieren
-
-        if self.x_cord == self.target_x && self.y_cord == self.target_y{
-            let mut rng = rand::thread_rng();
-            // todo als flaot
-            self.target_y= rng.gen_range(1+(WINDOW_HEIGHT/8)..=WINDOW_HEIGHT-(WINDOW_HEIGHT/8)) as f32;
-            self.target_y= rng.gen_range(1+(WINDOW_HEIGHT/8)..=WINDOW_HEIGHT-(WINDOW_HEIGHT/8)) as f32;
-        }
-
         // direction vector
         let mut dir_vec_x = self.target_x - self.x_cord;
         let mut dir_vec_y = self.target_y - self.y_cord;
@@ -55,6 +45,21 @@ impl Enemy{
         // move in direction
         self.x_cord += dir_vec_x;
         self.y_cord += dir_vec_y;
+
+        // is in near of target -> swap target
+        if  self.x_cord+5.0 >= self.target_x &&
+            self.x_cord-5.0 <= self.target_x &&
+            self.y_cord-5.0 <= self.target_y &&
+            self.y_cord+5.0 >= self.target_y
+        {
+
+            let mut rng = rand::thread_rng();
+            // todo als flaot
+            self.target_x= rng.gen_range(1+(WINDOW_HEIGHT/8)..=WINDOW_HEIGHT-(WINDOW_HEIGHT/8)) as f32;
+            self.target_y= rng.gen_range(1+(WINDOW_HEIGHT/8)..=WINDOW_HEIGHT-(WINDOW_HEIGHT/8)) as f32;
+        }
+
+
 
     }
 
