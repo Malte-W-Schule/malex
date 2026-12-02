@@ -1,6 +1,9 @@
 
 use macroquad::prelude::*;
 
+mod particles;
+use particles::pixel_spark::PixelSpark;
+
 
 // todo auslagern
 struct Player {
@@ -23,7 +26,6 @@ async fn main() {
 
     // Player
     let mut player = Player::new(200.0, 200.0);
-
 
 
     // === Loop ===
@@ -49,6 +51,7 @@ async fn main() {
         if is_key_down(KeyCode::A) { player.x -= 1.0; }
         if is_key_down(KeyCode::D) { player.x += 1.0; }
 
+        //      let spark = PixelSpark::new(player.x,player.y,3.0,3.0,3.0,WHITE,5.0);
 
         // === Next Frame ===
         next_frame().await;

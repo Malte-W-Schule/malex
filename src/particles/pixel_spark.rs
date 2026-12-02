@@ -1,5 +1,5 @@
 
-
+use macroquad::prelude::*;
 
 /// # Pixel Spark
 ///
@@ -40,12 +40,27 @@ pub struct PixelSpark {
 }
 
 impl PixelSpark {
-    pub fn update(&mut self){
 
+    pub fn new(x: f32, y: f32,vx:f32,vy:f32 ,size: f32, color: Color,max_life:f32) -> Self {
+        Self{
+            x,
+            y,
+            vx,
+            vy,
+            size,
+            max_life,
+            life: max_life,
+            color,
+        }
     }
-    
-    pub fn draw(&mut self){
 
+    pub fn update(&mut self){
+        self.x += self.vx;
+        self.y += self.vy;
+    }
+
+    pub fn draw(&mut self){
+        draw_rectangle(self.x, self.y, 5.0,5.0, self.color);
     }
 
 }
