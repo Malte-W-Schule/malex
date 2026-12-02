@@ -6,16 +6,16 @@ use macroquad::rand::gen_range;
 // === Imports ===
 mod enemys;
 use enemys::enemy::Enemy;
+use crate::enemys::enemy_manager::EnemyManager;
+
 
 mod player;
 use crate::player::Player;
 
 mod particles;
-
+use particles::pixel_spark::PixelSpark;
 use particles::particle::Particle;
 use particles::particle_manager::ParticleManager;
-use particles::pixel_spark::PixelSpark;
-use crate::enemys::enemy_manager::EnemyManager;
 // === Main ===
 
 pub const WINDOW_WIDTH: i32 = 1280;

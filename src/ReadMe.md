@@ -7,6 +7,22 @@
 https://macroquad.rs/docs/
 
 
+# Build Project to Executable
+```bash
+  cargo build --release
+```
+
+# Run Project in IDE
+```bash
+    cargo run
+```
+
+# Test
+```bash
+    cargo test
+```
+
+
 # Game Idee
 - Bullet hell
 - "Bosse" attack-pattern auswählen / modifier

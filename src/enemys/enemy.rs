@@ -85,6 +85,8 @@ impl Enemy{
 #[cfg(test)]
 mod tests{
     use super::*;
+    use crate::enemys::enemy::Enemy;
+    use crate::enemys::enemy_manager::EnemyManager;
 
     #[test]
     fn test_create_enemy(){
@@ -92,11 +94,14 @@ mod tests{
     }
     #[test]
     fn test_enemy_moves_towards_target() {
+
         let mut enemy = Enemy::new(0.0, 0.0, 10, 5.0, 100, false);
+        let mut particle_manager = ParticleManager::new();
+
         enemy.target_x = 100.0;
         enemy.target_y = 0.0;
 
-//        enemy.update();
+        enemy.update(&mut particle_manager);
 
         assert_eq!(enemy.x_cord, 5.0);
         assert_eq!(enemy.y_cord, 0.0);
@@ -105,10 +110,12 @@ mod tests{
     #[test]
     fn test_enemy_swaps_target_when_close(){
         let mut enemy = Enemy::new(100.0, 100.0, 10, 1.0, 100, false);
+        let mut particle_manager = ParticleManager::new();
+        
         enemy.target_x = 102.0;
         enemy.target_y = 102.0;
 
-      //  enemy.update();
+        enemy.update(&mut particle_manager);
 
         // Neues Ziel sollte innerhalb der definierten Bounds liegen
         assert!(enemy.target_x >= (WINDOW_WIDTH / 8) as f32);
@@ -118,10 +125,11 @@ mod tests{
     #[test]
     fn test_enemy_at_exact_target_does_not_become_nan() {
         let mut enemy = Enemy::new(100.0, 100.0, 10, 5.0, 100, false);
+        let mut particle_manager = ParticleManager::new();
         enemy.target_x = 100.0;
         enemy.target_y = 100.0;
-
-     //   enemy.update();
+        
+        enemy.update(&mut particle_manager);
 
         assert!(!enemy.x_cord.is_nan(), "x_cord wurde NaN durch Division durch 0!");
         assert!(!enemy.y_cord.is_nan(), "y_cord wurde NaN durch Division durch 0!");
