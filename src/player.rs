@@ -39,3 +39,18 @@ impl Player {
     }
 
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_player_movement(){
+        let mut player = Player::new(100.0,100.0,50.0,3);
+        player.move_player(50.0,50.0);
+        assert_eq!(player.x,150.0);
+        assert_eq!(player.y,150.0);
+    }
+
+
+}
