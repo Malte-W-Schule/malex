@@ -5,3 +5,46 @@
 
 # Docs Macroquad
 https://macroquad.rs/docs/
+
+
+# Game Idee
+- Bullet hell
+- "Bosse" attack-pattern auswählen / modifier
+- gamble? upgrades 
+- boss pattern addapted 
+- blobs -> art später
+- theme: space/zukunft/fantasy/
+- Verschiedene Welten ->  
+- Meherere bosse 1 welt
+
+
+- addapt boss
+- cyber / KI / future
+
+
+# Player
+- (mehrere klassen)
+- fähigkeiten
+- abilitys
+- shießen
+- dmg
+- offensive/defensive
+
+# Gegner
+- types
+## types
+- shießen
+- mele
+- bewegen
+
+
+
+# map
+- gerade aus fliegen 
+- mehrere bosse pro map/welt
+- pro map/welt art-style
+
+
+
+
+

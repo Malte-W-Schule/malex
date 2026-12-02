@@ -1,0 +1,43 @@
+use macroquad::color::{GREEN, RED};
+use macroquad::shapes::draw_rectangle;
+
+pub struct Player {
+
+    x: f32,
+    y: f32,
+    speed: f32,
+    base_speed: f32,
+    health: i32,
+
+
+}
+
+
+impl Player {
+    pub fn new(x: f32, y: f32, speed: f32,health: i32) -> Self {
+
+        Player {
+            x,
+            y,
+            speed,
+            base_speed: speed,
+            health,
+        }
+    }
+
+    // todo remove speed param use player speed instead
+    /// `X` : x velocity
+    /// `Y`: y velocity
+    pub fn move_player(&mut self, x: f32, y: f32){
+        self.x += x;
+        self.y += y;
+    }
+
+
+    pub fn draw(&self)
+    {
+        // todo , better
+        draw_rectangle(self.x,self.y,5.0,5.0,GREEN)
+    }
+
+}
