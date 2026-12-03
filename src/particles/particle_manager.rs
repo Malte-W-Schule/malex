@@ -1,3 +1,4 @@
+use macroquad::time::get_frame_time;
 use crate::particles::particle::Particle;
 use crate::particles::pixel_spark::PixelSpark;
 
@@ -28,9 +29,12 @@ impl ParticleManager {
     }
 
     pub fn update(&mut self) {
+        let delta_time = get_frame_time();
         for particle in &mut self.particles {
-            particle.update();
+            particle.update(delta_time);
         }
+
+        self.particles.retain(|particle| particle.is_alive());
     }
 }
 

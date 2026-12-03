@@ -75,15 +75,16 @@ async fn main() {
     loop {
         // === Setup ===
         image_buffer.clear();
+        
+        let delta_time = get_frame_time();
 
 
         // === Logic / Update ===
 
-
         // player
         let mut x = 0.0;
         let mut y = 0.0;
-        let scale = 5.0;
+        let scale = 50.0;
         // Player Move todo (auslagern?)
         if is_key_down(KeyCode::W) {
             y -= 1.0;
@@ -97,7 +98,7 @@ async fn main() {
         if is_key_down(KeyCode::D) {
             x += 1.0;
         }
-        player.move_player(x*scale,y*scale);
+        player.move_player(x*scale,y*scale,delta_time);
 
 
         if is_mouse_button_pressed(MouseButton::Left) {
@@ -109,11 +110,9 @@ async fn main() {
         enemy_manager.update(&mut particle_manager);
         particle_manager.update();
 
-
         // === Draw ===
         light.draw(&mut image_buffer);
         red_light.draw(&mut image_buffer);
-
 
         // draw background
         image_buffer.draw();
@@ -122,9 +121,7 @@ async fn main() {
         enemy_manager.draw();
         player.draw();
 
-
         //      let spark = PixelSpark::new(player.x,player.y,3.0,3.0,3.0,WHITE,5.0);
-
         // === Next Frame ===
         next_frame().await;
     }

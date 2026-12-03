@@ -21,11 +21,11 @@ impl ExplosionSpark{
             let pixel_spark = PixelSpark::new(
                 x,
                 y,
-                gen_range(-0.7,0.7),
-                gen_range(-0.7,0.7),
-                gen_range(0.2,0.3),
+                gen_range(-70.0,70.0),
+                gen_range(-70.0,70.0),
+                gen_range(0.1,0.2),
                 color::Color::new(0.4,0.6,0.8, 1.0),
-                0.001,
+                gen_range(0.8,1.2),
 
             );
             particle_manager.add_particle(Box::new(pixel_spark));

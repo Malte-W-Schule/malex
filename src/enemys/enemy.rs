@@ -73,7 +73,7 @@ impl Enemy{
     pub fn shoot(&mut self,particle_manager: &mut ParticleManager){
 
         if self.particle_type{
-            let pixel_spark = PixelSpark::new(self.x_cord, self.y_cord, gen_range(-1.0,1.0), gen_range(-1.0,1.0), 4.0, RED, 60.0);
+            let pixel_spark = PixelSpark::new(self.x_cord, self.y_cord, gen_range(-50.0,50.0), gen_range(-50.0,50.0), 4.0, RED, 5.0);
             particle_manager.add_particle(Box::new(pixel_spark));
         }
     }
