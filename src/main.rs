@@ -13,6 +13,8 @@ mod player;
 use crate::player::Player;
 
 mod particles;
+mod shader_and_light;
+
 use particles::pixel_spark::PixelSpark;
 use particles::particle::Particle;
 use particles::particle_manager::ParticleManager;
