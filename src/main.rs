@@ -14,10 +14,13 @@ use crate::player::Player;
 
 mod particles;
 mod shader_and_light;
+mod image_buffer;
 
 use particles::pixel_spark::PixelSpark;
 use particles::particle::Particle;
 use particles::particle_manager::ParticleManager;
+use crate::image_buffer::ImageBuffer;
+use crate::shader_and_light::light::Light;
 // === Main ===
 
 pub const WINDOW_WIDTH: i32 = 1280;
@@ -38,9 +41,11 @@ async fn main() {
 
     // === Setup ===
 
+    // image buffer
+    let mut image_buffer = ImageBuffer::new(WINDOW_WIDTH as u16, WINDOW_HEIGHT as u16);
+
     // Enemy-Manager
     let mut enemy_manager = EnemyManager::new();
-
     // add 10 enemys
     for _ in 0..10{
 
@@ -55,6 +60,9 @@ async fn main() {
         enemy_manager.add_enemy(enemy);
     }
 
+    // Light
+    let light = Light::new(400.0,300.0,300,200.0,Color::new(0.0, 0.0, 0.2, 1.0));
+    let red_light = Light::new(500.0,400.0,200,200.0,Color::new(0.2, 0.0, 0.0, 1.0));
 
     // Player
     let mut player = Player::new(200.0, 200.0,2.0,3);
@@ -65,7 +73,7 @@ async fn main() {
     // === Loop ===
     loop {
         // === Setup ===
-        clear_background(BLACK);
+        image_buffer.clear();
 
 
         // === Logic / Update ===
@@ -96,11 +104,16 @@ async fn main() {
 
 
         // === Draw ===
-        // player
-        player.draw();
-        enemy_manager.draw();
-        particle_manager.draw();
+        light.draw(&mut image_buffer);
+        red_light.draw(&mut image_buffer);
 
+
+        // draw background
+        image_buffer.draw();
+        particle_manager.draw();
+        // draw foreground
+        enemy_manager.draw();
+        player.draw();
 
 
         //      let spark = PixelSpark::new(player.x,player.y,3.0,3.0,3.0,WHITE,5.0);

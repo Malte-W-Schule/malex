@@ -1,6 +1,7 @@
 use crate::shader_and_light::light_ray::LightRay;
 use std::f32::consts::TAU;
 use macroquad::color::Color;
+use crate::image_buffer::ImageBuffer;
 
 // TAU entspricht 2 * PI (ein voller Kreis)
 pub struct Light{
@@ -35,9 +36,9 @@ impl Light {
         }
     }
 
-    pub fn draw(&self){
+    pub fn draw(&self,image_buffer: &mut ImageBuffer){
         for light in self.light_rays.iter() {
-            light.draw(self.x,self.y);
+            light.draw(self.x, self.y, image_buffer);
         }
     }
 
