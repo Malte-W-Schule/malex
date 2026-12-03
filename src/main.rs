@@ -20,6 +20,7 @@ use particles::pixel_spark::PixelSpark;
 use particles::particle::Particle;
 use particles::particle_manager::ParticleManager;
 use crate::image_buffer::ImageBuffer;
+use crate::particles::explosion_spark::ExplosionSpark;
 use crate::shader_and_light::light::Light;
 // === Main ===
 
@@ -97,6 +98,12 @@ async fn main() {
             x += 1.0;
         }
         player.move_player(x*scale,y*scale);
+
+
+        if is_mouse_button_pressed(MouseButton::Left) {
+            let (x, y) = mouse_position();
+            ExplosionSpark::spawn(30, x, y, &mut particle_manager);
+        }
 
         // enemy
         enemy_manager.update(&mut particle_manager);

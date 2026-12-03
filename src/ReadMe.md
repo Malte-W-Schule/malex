@@ -22,6 +22,15 @@ https://macroquad.rs/docs/
     cargo test
 ```
 
+# Todo
+- `UI`
+- `Dynamic Enemys`
+- `Health system`
+- `Damage System`
+- `More particles`
+- 
+
+
 
 # Game Idee
 - Bullet hell
