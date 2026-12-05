@@ -13,6 +13,7 @@ pub struct Player {
 
 
 impl Player {
+
     pub fn new(x: f32, y: f32, speed: f32,health: i32) -> Self {
 
         Player {
@@ -23,6 +24,7 @@ impl Player {
             health,
         }
     }
+
 
     // todo remove speed param use player speed instead
     /// `X` : x velocity

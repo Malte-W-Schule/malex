@@ -20,6 +20,7 @@ use particles::pixel_spark::PixelSpark;
 use particles::particle::Particle;
 use particles::particle_manager::ParticleManager;
 use crate::image_buffer::ImageBuffer;
+use crate::particles::circle_around::CircleAround;
 use crate::particles::explosion_spark::ExplosionSpark;
 use crate::shader_and_light::light::Light;
 // === Main ===
@@ -70,6 +71,12 @@ async fn main() {
 
     // particles
     let mut particle_manager = ParticleManager::new();
+
+    let circle_particle = CircleAround::new(200.0,200.0,50.0,2.0,0.0,100.0,WHITE);
+    let circle_particle2 = CircleAround::new(200.0,200.0,50.0,2.0,180.0,100.0,WHITE);
+    
+    particle_manager.add_particle(Box::new(circle_particle));
+    particle_manager.add_particle(Box::new(circle_particle2));
 
     // === Loop ===
     loop {

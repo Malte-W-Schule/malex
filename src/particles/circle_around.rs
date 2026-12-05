@@ -43,7 +43,7 @@ impl Particle for CircleAround {
     }
 
     fn update(&mut self,delta_time:f32){
-        let angle_change = self.speed * delta_time;
+        let angle_change = self.speed * delta_time*0.1; // *0.1 to make it "slow"-er
         self.angle = (self.angle + angle_change).rem_euclid(TAU);
 
         // calc dir_vec from new angle0
