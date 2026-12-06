@@ -20,6 +20,7 @@ use particles::pixel_spark::PixelSpark;
 use particles::particle::Particle;
 use particles::particle_manager::ParticleManager;
 use crate::image_buffer::ImageBuffer;
+use crate::particles::bullet::BulletParticle;
 use crate::particles::circle_around::CircleAround;
 use crate::particles::explosion_spark::ExplosionSpark;
 use crate::shader_and_light::light::Light;
@@ -72,8 +73,8 @@ async fn main() {
     // particles
     let mut particle_manager = ParticleManager::new();
 
-    let circle_particle = CircleAround::new(200.0,200.0,50.0,2.0,0.0,100.0,WHITE);
-    let circle_particle2 = CircleAround::new(200.0,200.0,50.0,2.0,180.0,100.0,WHITE);
+    let circle_particle = CircleAround::new(200.0,200.0,50.0,40.0,0.0,100.0,WHITE);
+    let circle_particle2 = CircleAround::new(200.0,200.0,50.0,40.0,180.0,100.0,WHITE);
     
     particle_manager.add_particle(Box::new(circle_particle));
     particle_manager.add_particle(Box::new(circle_particle2));
@@ -111,7 +112,7 @@ async fn main() {
 
         if is_mouse_button_pressed(MouseButton::Left) {
             let (x, y) = mouse_position();
-            ExplosionSpark::spawn(30, x, y, &mut particle_manager);
+            let mut bullet = BulletParticle::new(300.0, 200.0, 1.0, 0.0,PINK,30.0);
         }
 
         // enemy
@@ -119,8 +120,8 @@ async fn main() {
         particle_manager.update();
 
         // === Draw ===
-        light.draw(&mut image_buffer);
-        red_light.draw(&mut image_buffer);
+        //light.draw(&mut image_buffer);
+        //red_light.draw(&mut image_buffer);
 
         // draw background
         image_buffer.draw();

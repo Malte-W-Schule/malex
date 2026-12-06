@@ -20,6 +20,22 @@ pub struct BulletParticle {
 }
 
 impl BulletParticle {
+    pub fn new(x:f32,y:f32,vx:f32,vy:f32,color:Color,lifetime:f32) -> BulletParticle {
+        Self{
+            x,
+            y,
+            start_vx:x,
+            start_vy:y,
+            current_vx:vx,
+            current_vy:vy,
+            max_vx:vx*10.0,
+            max_vy:vy*10.0,
+            lifetime:lifetime,
+            max_lifetime:lifetime,
+            color_fast:color,
+            color_slow:WHITE,
+        }
+    }
 
 }
 
@@ -28,15 +44,16 @@ impl Particle for BulletParticle {
     fn draw(&self) {
 
         if self.current_vx >= self.start_vx && self.current_vx <= self.max_vx {
-            draw_rectangle(self.x, self.y,self.current_vx,self.current_vy,self.color_fast);
+            draw_rectangle(self.x, self.y,3.0,3.0,self.color_fast);
         }
         else{
-            draw_rectangle(self.x, self.y,self.current_vx,self.current_vy,self.color_slow);
+            draw_rectangle(self.x, self.y,3.0,3.0,self.color_slow);
         }
 
     }
 
     fn update(&mut self, delta_time: f32) {
+
         todo!()
     }
 

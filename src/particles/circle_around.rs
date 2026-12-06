@@ -39,7 +39,7 @@ impl CircleAround
 
 impl Particle for CircleAround {
     fn draw(&self){
-        draw_rectangle(self.x_current_position, self.y_current_position, 5.0,5.0,self.color);
+        draw_rectangle(self.x_current_position, self.y_current_position, 1.0,1.0,self.color);
     }
 
     fn update(&mut self,delta_time:f32){
