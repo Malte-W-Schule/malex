@@ -15,12 +15,12 @@ use crate::player::Player;
 mod particles;
 mod shader_and_light;
 mod image_buffer;
+mod ui;
 
 use particles::pixel_spark::PixelSpark;
 use particles::particle::Particle;
 use particles::particle_manager::ParticleManager;
 use crate::image_buffer::ImageBuffer;
-use crate::particles::bullet::BulletParticle;
 use crate::particles::circle_around::CircleAround;
 use crate::particles::explosion_spark::ExplosionSpark;
 use crate::shader_and_light::light::Light;
@@ -112,8 +112,7 @@ async fn main() {
 
         if is_mouse_button_pressed(MouseButton::Left) {
             let (x, y) = mouse_position();
-            let mut bullet = BulletParticle::new(300.0, 200.0, 1.0, 0.0,PINK,30.0);
-        }
+         }
 
         // enemy
         enemy_manager.update(&mut particle_manager);
