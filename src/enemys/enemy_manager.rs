@@ -1,6 +1,5 @@
 
 use crate::enemys::enemy::Enemy;
-use crate::particles::particle::Particle;
 use crate::particles::particle_manager::ParticleManager;
 
 pub struct EnemyManager{

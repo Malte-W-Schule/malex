@@ -1,5 +1,4 @@
 use macroquad::color::Color;
-use macroquad::shapes::draw_rectangle;
 use crate::image_buffer::ImageBuffer;
 
 pub struct LightRay{
@@ -27,7 +26,7 @@ impl LightRay{
         let mut current_x = x;
         let mut current_y = y;
 
-        for i in 0..self.max_distance as i32{
+        for _ in 0..self.max_distance as i32{
             current_x += self.vx;
             current_y += self.vy;
             image_buffer.set_max_pixel(current_x as u32, current_y as u32, self.color);

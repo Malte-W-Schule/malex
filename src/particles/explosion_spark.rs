@@ -1,8 +1,8 @@
 use macroquad::color;
-use macroquad::color::Color;
 use macroquad::rand::gen_range;
 use crate::particles::particle_manager::ParticleManager;
 use crate::particles::pixel_spark::PixelSpark;
+
 
 pub struct ExplosionSpark{
 
@@ -13,7 +13,7 @@ impl ExplosionSpark{
     // todo eigenes new particle machen?
     // spawn a lot of pixel sparks with different setting and add them to paricle_manager
 
-    pub fn spawn( particle_count:usize,x:f32,y:f32,  particle_manager: &mut ParticleManager){
+    pub fn _spawn( particle_count:usize,x:f32,y:f32,  particle_manager: &mut ParticleManager){
 
 
         for _ in 0 .. particle_count{

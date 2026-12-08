@@ -2,7 +2,6 @@
 
 use macroquad::color::{RED, YELLOW};
 use macroquad::shapes::draw_rectangle;
-use crate::particles::particle::Particle;
 use macroquad::rand::gen_range;
 use crate::{WINDOW_HEIGHT, WINDOW_WIDTH};
 use crate::particles::particle_manager::ParticleManager;
@@ -45,8 +44,8 @@ impl Enemy{
         self.current_shot_time -= 1;
 
         // direction vector
-        let mut dir_vec_x = self.target_x - self.x_cord;
-        let mut dir_vec_y = self.target_y - self.y_cord;
+        let dir_vec_x = self.target_x - self.x_cord;
+        let dir_vec_y = self.target_y - self.y_cord;
         // normalize
         let normalized = (dir_vec_x * dir_vec_x + dir_vec_y * dir_vec_y).sqrt();
         if normalized > 0.0 {

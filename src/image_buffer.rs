@@ -19,7 +19,7 @@ impl ImageBuffer {
     }
 
     /// Adds to current color ( 1.0 || 255)
-    pub fn add_set_pixel(&mut self, x: u32, y: u32, color: Color) {
+    pub fn _add_set_pixel(&mut self, x: u32, y: u32, color: Color) {
         if x >= self.image.width() as u32 || y >= self.image.height() as u32 {
             return; // Out-of-bounds Schutz
         }

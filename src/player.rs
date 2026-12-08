@@ -1,5 +1,4 @@
-use macroquad::color::{GREEN, RED};
-use macroquad::prelude::get_frame_time;
+use macroquad::color::{GREEN};
 use macroquad::shapes::draw_rectangle;
 
 pub struct Player {

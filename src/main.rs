@@ -1,13 +1,12 @@
 
-
 use macroquad::prelude::*;
 use macroquad::rand::gen_range;
+use macroquad::ui::{root_ui, widgets};
 
 // === Imports ===
 mod enemys;
 use enemys::enemy::Enemy;
 use crate::enemys::enemy_manager::EnemyManager;
-
 
 mod player;
 use crate::player::Player;
@@ -15,19 +14,21 @@ use crate::player::Player;
 mod particles;
 mod shader_and_light;
 mod image_buffer;
-mod ui;
 
-use particles::pixel_spark::PixelSpark;
-use particles::particle::Particle;
 use particles::particle_manager::ParticleManager;
 use crate::image_buffer::ImageBuffer;
 use crate::particles::circle_around::CircleAround;
-use crate::particles::explosion_spark::ExplosionSpark;
 use crate::shader_and_light::light::Light;
-// === Main ===
 
+
+// === Main ===
+// === Const ===
 pub const WINDOW_WIDTH: i32 = 1280;
 pub const WINDOW_HEIGHT: i32 = 720;
+// Shader
+const VERTEX_SHADER_BLUR: &str = include_str!("shader_and_light/blur.vert");
+const FRAGMENT_SHADER_BLUR: &str = include_str!("shader_and_light/blur.frag");
+const FRAGMENT_SHADER_DISOLVE: &str = include_str!("shader_and_light/disolve.frag");
 
 fn window_conf() -> Conf {
     Conf {
@@ -43,6 +44,8 @@ fn window_conf() -> Conf {
 async fn main() {
 
     // === Setup ===
+    let card_tex: Texture2D = load_texture("assets/card_test.png").await.unwrap();
+    card_tex.set_filter(FilterMode::Nearest);
 
     // image buffer
     let mut image_buffer = ImageBuffer::new(WINDOW_WIDTH as u16, WINDOW_HEIGHT as u16);
@@ -64,7 +67,7 @@ async fn main() {
     }
 
     // Light
-    let light = Light::new(400.0,300.0,300,200.0,Color::new(0.0, 0.0, 0.2, 1.0));
+    let blue_light = Light::new(400.0,300.0,300,200.0,Color::new(0.0, 0.0, 0.2, 1.0));
     let red_light = Light::new(500.0,400.0,200,200.0,Color::new(0.2, 0.0, 0.0, 1.0));
 
     // Player
@@ -79,6 +82,20 @@ async fn main() {
     particle_manager.add_particle(Box::new(circle_particle));
     particle_manager.add_particle(Box::new(circle_particle2));
 
+    // materials
+    let material = load_material(
+        ShaderSource::Glsl {
+            vertex: VERTEX_SHADER_BLUR,
+            fragment: FRAGMENT_SHADER_DISOLVE,
+        },
+        MaterialParams {
+            uniforms: vec![UniformDesc::new("progress", UniformType::Float1)],
+            ..Default::default()
+        },
+    ).unwrap();
+
+    let mut dissolve_progress: f32 = 0.0;
+
     // === Loop ===
     loop {
         // === Setup ===
@@ -86,7 +103,24 @@ async fn main() {
         
         let delta_time = get_frame_time();
 
-        
+        //draw_texture(&card_tex, 100.0, 100.0, WHITE);
+
+        // Im Loop:
+        if is_key_down(KeyCode::Space) {
+            dissolve_progress = (dissolve_progress + get_frame_time() * 0.5).min(1.0);
+        } else {
+            dissolve_progress = (dissolve_progress - get_frame_time() * 0.5).max(0.0);
+        }
+
+        // Wert an den Shader schicken und Textur zeichnen:
+        material.set_uniform("progress", dissolve_progress);
+        gl_use_material(&material);
+        draw_texture(&card_tex, 0.0, 0.0, WHITE);
+        gl_use_default_material();
+
+//        gl_use_material(&material);
+  //      draw_texture(&card_tex, 0.0, 0.0, WHITE);
+    //    gl_use_default_material(); // Wichtig, damit danach wieder normal gezeichnet wird!
 
         // === Logic / Update ===
 
@@ -111,7 +145,7 @@ async fn main() {
 
 
         if is_mouse_button_pressed(MouseButton::Left) {
-            let (x, y) = mouse_position();
+            let (_x, _y) = mouse_position();
          }
 
         // enemy
@@ -119,8 +153,8 @@ async fn main() {
         particle_manager.update();
 
         // === Draw ===
-        //light.draw(&mut image_buffer);
-        //red_light.draw(&mut image_buffer);
+        blue_light.draw(&mut image_buffer);
+        red_light.draw(&mut image_buffer);
 
         // draw background
         image_buffer.draw();
@@ -128,6 +162,7 @@ async fn main() {
         // draw foreground
         enemy_manager.draw();
         player.draw();
+
 
         //      let spark = PixelSpark::new(player.x,player.y,3.0,3.0,3.0,WHITE,5.0);
         // === Next Frame ===

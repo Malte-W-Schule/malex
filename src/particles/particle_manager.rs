@@ -1,6 +1,5 @@
 use macroquad::time::get_frame_time;
 use crate::particles::particle::Particle;
-use crate::particles::pixel_spark::PixelSpark;
 
 pub struct ParticleManager {
     particles: Vec<Box<dyn Particle>>,

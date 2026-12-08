@@ -1,7 +1,6 @@
 use macroquad::color::Color;
 use macroquad::prelude::draw_rectangle;
 use crate::particles::particle::Particle;
-use crate::particles::pixel_spark::PixelSpark;
 use std::f32::consts::TAU;
 pub struct CircleAround{
 
