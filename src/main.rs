@@ -92,9 +92,6 @@ async fn main() {
 
         //draw_texture(&card_tex, 100.0, 100.0, WHITE);
 
-        // Im Loop:
-        dissolve_material.update(is_key_down(KeyCode::Space), 0.5, delta_time);
-        dissolve_material.draw_texture(&card_tex, 300.0, 300.0);
 
         // === Logic / Update ===
 
@@ -130,10 +127,15 @@ async fn main() {
         blue_light.draw(&mut image_buffer);
         red_light.draw(&mut image_buffer);
 
+
         // draw background
         image_buffer.draw();
         particle_manager.draw();
         // draw foreground
+        dissolve_material.update(is_key_down(KeyCode::Space), 0.5, delta_time);
+        dissolve_material.draw_texture(&card_tex, 300.0, 300.0);
+
+
         enemy_manager.draw();
         player.draw();
 
