@@ -18,6 +18,7 @@ mod image_buffer;
 use particles::particle_manager::ParticleManager;
 use crate::image_buffer::ImageBuffer;
 use crate::particles::circle_around::CircleAround;
+use crate::shader_and_light::disolve_shader::DissolveMaterial;
 use crate::shader_and_light::light::Light;
 
 
@@ -26,9 +27,6 @@ use crate::shader_and_light::light::Light;
 pub const WINDOW_WIDTH: i32 = 1280;
 pub const WINDOW_HEIGHT: i32 = 720;
 // Shader
-const VERTEX_SHADER_BLUR: &str = include_str!("shader_and_light/blur.vert");
-const FRAGMENT_SHADER_BLUR: &str = include_str!("shader_and_light/blur.frag");
-const FRAGMENT_SHADER_DISOLVE: &str = include_str!("shader_and_light/disolve.frag");
 
 fn window_conf() -> Conf {
     Conf {
@@ -83,18 +81,7 @@ async fn main() {
     particle_manager.add_particle(Box::new(circle_particle2));
 
     // materials
-    let material = load_material(
-        ShaderSource::Glsl {
-            vertex: VERTEX_SHADER_BLUR,
-            fragment: FRAGMENT_SHADER_DISOLVE,
-        },
-        MaterialParams {
-            uniforms: vec![UniformDesc::new("progress", UniformType::Float1)],
-            ..Default::default()
-        },
-    ).unwrap();
-
-    let mut dissolve_progress: f32 = 0.0;
+    let mut dissolve_material = DissolveMaterial::new();
 
     // === Loop ===
     loop {
@@ -106,21 +93,8 @@ async fn main() {
         //draw_texture(&card_tex, 100.0, 100.0, WHITE);
 
         // Im Loop:
-        if is_key_down(KeyCode::Space) {
-            dissolve_progress = (dissolve_progress + get_frame_time() * 0.5).min(1.0);
-        } else {
-            dissolve_progress = (dissolve_progress - get_frame_time() * 0.5).max(0.0);
-        }
-
-        // Wert an den Shader schicken und Textur zeichnen:
-        material.set_uniform("progress", dissolve_progress);
-        gl_use_material(&material);
-        draw_texture(&card_tex, 0.0, 0.0, WHITE);
-        gl_use_default_material();
-
-//        gl_use_material(&material);
-  //      draw_texture(&card_tex, 0.0, 0.0, WHITE);
-    //    gl_use_default_material(); // Wichtig, damit danach wieder normal gezeichnet wird!
+        dissolve_material.update(is_key_down(KeyCode::Space), 0.5, delta_time);
+        dissolve_material.draw_texture(&card_tex, 300.0, 300.0);
 
         // === Logic / Update ===
 
