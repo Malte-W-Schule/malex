@@ -38,6 +38,8 @@ https://macroquad.rs/docs/
   - burn
   - ...
 - maps
+  - level?
+    - enemy from all sides?
 - player_save? json?
 - abilitys
 - 

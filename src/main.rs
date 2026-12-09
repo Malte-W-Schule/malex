@@ -22,6 +22,8 @@ use crate::shader_and_light::select_shader::SelectMaterial;
 use crate::util::asset_manager::AssetManager;
 use crate::util::image_buffer::ImageBuffer;
 
+
+
 // === Main ===
 // === Const ===
 pub const WINDOW_WIDTH: i32 = 1280;
@@ -43,15 +45,12 @@ async fn main() {
 
     // === Setup ===
     let asset_manager = AssetManager::new().await;
-
     // image buffer
     let mut image_buffer = ImageBuffer::new(WINDOW_WIDTH as u16, WINDOW_HEIGHT as u16);
-
     // Enemy-Manager
     let mut enemy_manager = EnemyManager::new();
     // add 10 enemys
     for _ in 0..10{
-
         let enemy = Enemy::new(
             gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32) ,
             gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32),
@@ -129,7 +128,7 @@ async fn main() {
         image_buffer.draw();
         particle_manager.draw();
         // draw foreground
-        
+
         enemy_manager.draw();
         player.draw();
 
