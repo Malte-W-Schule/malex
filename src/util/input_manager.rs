@@ -24,6 +24,7 @@ impl InputManager {
 
     }
 
+    // todo, enum better method name
     fn menu0(&mut self, delta_time: f32,player: &mut Player) {
 
         if is_key_down(KeyCode::K){
@@ -43,9 +44,11 @@ impl InputManager {
             player.move_right(delta_time);
         }
 
+        // todo add abilitys? items? save itesm in player? slot 1-4?
     }
 
     fn menu1(&mut self,delta_time: f32) {
-
+        // todo menu (settings) ui
+        // save/exit change settings...
     }
 }
