@@ -1,8 +1,11 @@
 
 use macroquad::prelude::*;
 use std::collections::HashMap;
+use crate::shader_and_light::disolve_shader::DissolveMaterial;
+use crate::shader_and_light::select_shader::SelectMaterial;
 
-
+// todo, via enum not string
+// todo update? change? materials, call methods for materials/textures
 pub struct AssetManager {
     textures: HashMap<String, Texture2D>,
     materials: HashMap<String, Material>,
@@ -31,6 +34,14 @@ impl AssetManager {
 
         // === Materials ===
 
+        let dissolve_material = DissolveMaterial::new();
+        manager.materials.insert("dissolve_material".to_string(),dissolve_material);
+
+        let select_material = SelectMaterial::new();
+        manager.materials.insert("select_material".to_string(),select_material);
+
+
+
         manager
     }
 
@@ -38,5 +49,11 @@ impl AssetManager {
         self.textures
             .get(name)
             .unwrap_or_else(|| panic!("Texture '{}' nicht im AssetManager gefunden!", name))
+    }
+
+    pub fn get_material(&self, name: &str) -> &Material {
+        self.materials
+            .get(name)
+            .unwrap_or_else(|| panic!("Material '{}' nicht im AssetManager gefunden!", name))
     }
 }

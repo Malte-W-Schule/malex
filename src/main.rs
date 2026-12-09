@@ -80,8 +80,6 @@ async fn main() {
     particle_manager.add_particle(Box::new(circle_particle2));
 
     // materials
-    let dissolve_material = DissolveMaterial::new();
-    let mut select_material = SelectMaterial::new();
 
     // === Loop ===
     loop {
@@ -131,12 +129,7 @@ async fn main() {
         image_buffer.draw();
         particle_manager.draw();
         // draw foreground
-
-        //draw card with material
-        select_material.update(is_mouse_button_pressed(MouseButton::Left), delta_time);
-        select_material.draw_texture(asset_manager.get_texture("card_test"), 300.0, 300.0);
-
-
+        
         enemy_manager.draw();
         player.draw();
 
