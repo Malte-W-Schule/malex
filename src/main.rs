@@ -22,8 +22,6 @@ use crate::shader_and_light::select_shader::SelectMaterial;
 use crate::util::asset_manager::AssetManager;
 use crate::util::image_buffer::ImageBuffer;
 
-
-
 // === Main ===
 // === Const ===
 pub const WINDOW_WIDTH: i32 = 1280;
@@ -44,15 +42,16 @@ fn window_conf() -> Conf {
 async fn main() {
 
     // === Setup ===
+    // manager
     let asset_manager = AssetManager::new().await;
-    // image buffer
     let mut image_buffer = ImageBuffer::new(WINDOW_WIDTH as u16, WINDOW_HEIGHT as u16);
-    // Enemy-Manager
     let mut enemy_manager = EnemyManager::new();
+
+
     // add 10 enemys
     for _ in 0..10{
         let enemy = Enemy::new(
-            gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32) ,
+            gen_range( (1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32) ,
             gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32),
             3,
             gen_range(30.0, 60.0),
@@ -72,13 +71,6 @@ async fn main() {
     // particles
     let mut particle_manager = ParticleManager::new();
 
-    let circle_particle = CircleAround::new(200.0,200.0,50.0,40.0,0.0,100.0,WHITE);
-    let circle_particle2 = CircleAround::new(200.0,200.0,50.0,40.0,180.0,100.0,WHITE);
-    
-    particle_manager.add_particle(Box::new(circle_particle));
-    particle_manager.add_particle(Box::new(circle_particle2));
-
-    // materials
 
     // === Loop ===
     loop {
@@ -110,6 +102,10 @@ async fn main() {
         }
         if is_key_down(KeyCode::D) {
             x += 1.0;
+        }
+
+        if is_key_down(KeyCode::K){
+            player.set_player_position(WINDOW_WIDTH as f32 / 2.0 ,WINDOW_HEIGHT as f32 /2.0);
         }
         player.move_player(x*scale,y*scale,delta_time);
 

@@ -34,11 +34,13 @@ impl AssetManager {
 
         // === Materials ===
 
-        let dissolve_material = DissolveMaterial::new();
-        manager.materials.insert("dissolve_material".to_string(),dissolve_material);
+        // todo box? materials "dynamic" enums?
+        //let dissolve_material = DissolveMaterial::new();
+        //manager.materials.insert("dissolve_material".to_string(),dissolve_material);
 
-        let select_material = SelectMaterial::new();
-        manager.materials.insert("select_material".to_string(),select_material);
+        // todo box? materials "dynamic" enums
+        //let select_material = SelectMaterial::new();
+       // manager.materials.insert("select_material".to_string(),select_material);
 
 
 

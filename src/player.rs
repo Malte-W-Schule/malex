@@ -1,5 +1,6 @@
 use macroquad::color::{GREEN};
 use macroquad::shapes::draw_rectangle;
+use crate::{WINDOW_HEIGHT, WINDOW_WIDTH};
 
 pub struct Player {
 
@@ -8,6 +9,7 @@ pub struct Player {
     speed: f32,
     base_speed: f32,
     health: i32,
+    teleport_distance: f32,
 }
 
 
@@ -21,9 +23,15 @@ impl Player {
             speed,
             base_speed: speed,
             health,
+            teleport_distance: 30.0,
         }
     }
 
+    pub fn teleport_player(&mut self, x: f32, y: f32) {
+
+      //todo implement
+
+    }
 
     // todo remove speed param use player speed instead
     /// `X` : x velocity
@@ -31,6 +39,20 @@ impl Player {
     pub fn move_player(&mut self, x: f32, y: f32,delta_time: f32) {
         self.x += x * delta_time;
         self.y += y * delta_time;
+    }
+
+    /// # Returns player position (`x` , `y`)
+    pub fn get_player_position(&self) -> (f32, f32) {
+        (self.x, self.y)
+    }
+
+    /// # Sets the players `position` to `x` , `y`
+    pub fn set_player_position(&mut self, x: f32, y: f32) {
+        if x > 0.0 && x < WINDOW_WIDTH as f32 && y > 0.0 && y < WINDOW_HEIGHT as f32 {
+            self.x = x;
+            self.y = y;
+
+        }
     }
 
     pub fn draw(&self)
