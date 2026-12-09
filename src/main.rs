@@ -15,12 +15,9 @@ mod shader_and_light;
 mod util;
 
 use particles::particle_manager::ParticleManager;
-use crate::particles::circle_around::CircleAround;
-use crate::shader_and_light::disolve_shader::DissolveMaterial;
-use crate::shader_and_light::light::Light;
-use crate::shader_and_light::select_shader::SelectMaterial;
 use crate::util::asset_manager::AssetManager;
 use crate::util::image_buffer::ImageBuffer;
+use crate::util::input_manager::{ InputManager};
 
 // === Main ===
 // === Const ===
@@ -46,7 +43,8 @@ async fn main() {
     let asset_manager = AssetManager::new().await;
     let mut image_buffer = ImageBuffer::new(WINDOW_WIDTH as u16, WINDOW_HEIGHT as u16);
     let mut enemy_manager = EnemyManager::new();
-
+    let mut particle_manager = ParticleManager::new();
+    let mut input_manager = InputManager::new();
 
     // add 10 enemys
     for _ in 0..10{
@@ -61,23 +59,16 @@ async fn main() {
         enemy_manager.add_enemy(enemy);
     }
 
-    // Light
-    let blue_light = Light::new(400.0,300.0,300,200.0,Color::new(0.0, 0.0, 0.2, 1.0));
-    let red_light = Light::new(500.0,400.0,200,200.0,Color::new(0.2, 0.0, 0.0, 1.0));
-
     // Player
-    let mut player = Player::new(200.0, 200.0,2.0,3);
-
-    // particles
-    let mut particle_manager = ParticleManager::new();
+    let mut player = Player::new(200.0, 200.0,50.0,3);
 
 
     // === Loop ===
     loop {
         // === Setup ===
         image_buffer.clear();
-        
         let mut delta_time = get_frame_time();
+
 
         if is_key_down(KeyCode::Space) {
             let (_x, _y) = mouse_position();
@@ -87,38 +78,15 @@ async fn main() {
         // === Logic / Update ===
         // todo how to handle user input?
         // player
-        let mut x = 0.0;
-        let mut y = 0.0;
-        let scale = 50.0;
+
         // Player Move todo (auslagern?)
-        if is_key_down(KeyCode::W) {
-            y -= 1.0;
-        }
-        if is_key_down(KeyCode::S) {
-            y += 1.0;
-        }
-        if is_key_down(KeyCode::A) {
-            x -= 1.0;
-        }
-        if is_key_down(KeyCode::D) {
-            x += 1.0;
-        }
-
-        if is_key_down(KeyCode::K){
-            player.set_player_position(WINDOW_WIDTH as f32 / 2.0 ,WINDOW_HEIGHT as f32 /2.0);
-        }
-        player.move_player(x*scale,y*scale,delta_time);
 
 
 
+        input_manager.update(delta_time,&mut player);
         // enemy
         enemy_manager.update(delta_time,&mut particle_manager);
         particle_manager.update(delta_time);
-
-        // === Draw ===
-        blue_light.draw(&mut image_buffer);
-        red_light.draw(&mut image_buffer);
-
 
         // draw background
         image_buffer.draw();

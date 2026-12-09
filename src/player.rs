@@ -33,12 +33,22 @@ impl Player {
 
     }
 
-    // todo remove speed param use player speed instead
-    /// `X` : x velocity
-    /// `Y`: y velocity
-    pub fn move_player(&mut self, x: f32, y: f32,delta_time: f32) {
-        self.x += x * delta_time;
-        self.y += y * delta_time;
+
+
+    pub fn move_up(&mut self,delta_time: f32) {
+        self.y -= self.speed * delta_time;
+    }
+
+    pub fn move_down(&mut self,delta_time: f32) {
+        self.y += self.speed * delta_time;
+    }
+
+    pub fn move_left(&mut self,delta_time: f32) {
+        self.x -= self.base_speed * delta_time;
+    }
+
+    pub fn move_right(&mut self,delta_time: f32) {
+        self.x += self.base_speed * delta_time;
     }
 
     /// # Returns player position (`x` , `y`)

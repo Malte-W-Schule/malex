@@ -1,8 +1,6 @@
 
 use macroquad::prelude::*;
 use std::collections::HashMap;
-use crate::shader_and_light::disolve_shader::DissolveMaterial;
-use crate::shader_and_light::select_shader::SelectMaterial;
 
 // todo, via enum not string
 // todo update? change? materials, call methods for materials/textures
