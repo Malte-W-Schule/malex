@@ -57,8 +57,8 @@ async fn main() {
             gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32) ,
             gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32),
             3,
-            gen_range(0.5, 1.0),
-            100,
+            gen_range(30.0, 60.0),
+            100.0,
             true
         );
         enemy_manager.add_enemy(enemy);
@@ -89,13 +89,17 @@ async fn main() {
         // === Setup ===
         image_buffer.clear();
         
-        let delta_time = get_frame_time();
+        let mut delta_time = get_frame_time();
 
         //draw_texture(&card_tex, 100.0, 100.0, WHITE);
 
+        if is_key_down(KeyCode::Space) {
+            let (_x, _y) = mouse_position();
+            delta_time = 0.0;
+        }
 
         // === Logic / Update ===
-
+        // todo how to handle user input?
         // player
         let mut x = 0.0;
         let mut y = 0.0;
@@ -116,12 +120,9 @@ async fn main() {
         player.move_player(x*scale,y*scale,delta_time);
 
 
-        if is_mouse_button_pressed(MouseButton::Left) {
-            let (_x, _y) = mouse_position();
-         }
 
         // enemy
-        enemy_manager.update(&mut particle_manager);
+        enemy_manager.update(delta_time,&mut particle_manager);
         particle_manager.update();
 
         // === Draw ===
@@ -133,7 +134,9 @@ async fn main() {
         image_buffer.draw();
         particle_manager.draw();
         // draw foreground
-        select_material.update(is_key_down(KeyCode::Space), delta_time);
+
+        //draw card with material
+        select_material.update(is_mouse_button_pressed(MouseButton::Left), delta_time);
         select_material.draw_texture(&card_tex, 300.0, 300.0);
 
 

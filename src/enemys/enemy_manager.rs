@@ -26,10 +26,10 @@ impl EnemyManager{
         }
     }
 
-    pub fn update(&mut self,particle_manager: &mut ParticleManager)
+    pub fn update(&mut self, delta_time:f32, particle_manager: &mut ParticleManager)
     {
         for enemy in &mut self.enemys{
-            enemy.update(particle_manager);
+            enemy.update(delta_time,particle_manager);
         }
     }
 }
