@@ -1,5 +1,5 @@
 use macroquad::color::Color;
-use crate::image_buffer::ImageBuffer;
+use crate::util::image_buffer::ImageBuffer;
 
 pub struct LightRay{
 

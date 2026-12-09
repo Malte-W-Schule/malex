@@ -1,7 +1,7 @@
 use crate::shader_and_light::light_ray::LightRay;
 use std::f32::consts::TAU;
 use macroquad::color::Color;
-use crate::image_buffer::ImageBuffer;
+use crate::util::image_buffer::ImageBuffer;
 
 pub struct Light{
 

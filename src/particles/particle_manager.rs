@@ -1,4 +1,3 @@
-use macroquad::time::get_frame_time;
 use crate::particles::particle::Particle;
 
 pub struct ParticleManager {

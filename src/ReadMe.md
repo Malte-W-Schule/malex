@@ -28,10 +28,22 @@ https://macroquad.rs/docs/
 - `Health system`
 - `Damage System`
 - `More particles`
+- `everything by deltatime`
+  - enemys
+  - particles
+  - player
+  - todo shader?
+- `shader`
+  - select
+  - burn
+  - ...
+- maps
+- player_save? json?
+- abilitys
 - 
 
 
-
+___
 # Game Idee
 - Bullet hell
 - "Bosse" attack-pattern auswählen / modifier

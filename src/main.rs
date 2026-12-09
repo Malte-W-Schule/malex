@@ -1,7 +1,6 @@
 
 use macroquad::prelude::*;
 use macroquad::rand::gen_range;
-use macroquad::ui::{root_ui, widgets};
 
 // === Imports ===
 mod enemys;
@@ -13,14 +12,15 @@ use crate::player::Player;
 
 mod particles;
 mod shader_and_light;
-mod image_buffer;
+mod util;
 
 use particles::particle_manager::ParticleManager;
-use crate::image_buffer::ImageBuffer;
 use crate::particles::circle_around::CircleAround;
 use crate::shader_and_light::disolve_shader::DissolveMaterial;
 use crate::shader_and_light::light::Light;
 use crate::shader_and_light::select_shader::SelectMaterial;
+use crate::util::asset_manager::AssetManager;
+use crate::util::image_buffer::ImageBuffer;
 
 // === Main ===
 // === Const ===
@@ -42,8 +42,7 @@ fn window_conf() -> Conf {
 async fn main() {
 
     // === Setup ===
-    let card_tex: Texture2D = load_texture("assets/card_test.png").await.unwrap();
-    card_tex.set_filter(FilterMode::Nearest);
+    let asset_manager = AssetManager::new().await;
 
     // image buffer
     let mut image_buffer = ImageBuffer::new(WINDOW_WIDTH as u16, WINDOW_HEIGHT as u16);
@@ -81,7 +80,7 @@ async fn main() {
     particle_manager.add_particle(Box::new(circle_particle2));
 
     // materials
-    let mut dissolve_material = DissolveMaterial::new();
+    let dissolve_material = DissolveMaterial::new();
     let mut select_material = SelectMaterial::new();
 
     // === Loop ===
@@ -90,8 +89,6 @@ async fn main() {
         image_buffer.clear();
         
         let mut delta_time = get_frame_time();
-
-        //draw_texture(&card_tex, 100.0, 100.0, WHITE);
 
         if is_key_down(KeyCode::Space) {
             let (_x, _y) = mouse_position();
@@ -137,7 +134,7 @@ async fn main() {
 
         //draw card with material
         select_material.update(is_mouse_button_pressed(MouseButton::Left), delta_time);
-        select_material.draw_texture(&card_tex, 300.0, 300.0);
+        select_material.draw_texture(asset_manager.get_texture("card_test"), 300.0, 300.0);
 
 
         enemy_manager.draw();
