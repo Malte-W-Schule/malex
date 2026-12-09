@@ -20,7 +20,7 @@ use crate::image_buffer::ImageBuffer;
 use crate::particles::circle_around::CircleAround;
 use crate::shader_and_light::disolve_shader::DissolveMaterial;
 use crate::shader_and_light::light::Light;
-
+use crate::shader_and_light::select_shader::SelectMaterial;
 
 // === Main ===
 // === Const ===
@@ -82,6 +82,7 @@ async fn main() {
 
     // materials
     let mut dissolve_material = DissolveMaterial::new();
+    let mut select_material = SelectMaterial::new();
 
     // === Loop ===
     loop {
@@ -132,8 +133,8 @@ async fn main() {
         image_buffer.draw();
         particle_manager.draw();
         // draw foreground
-        dissolve_material.update(is_key_down(KeyCode::Space), 0.5, delta_time);
-        dissolve_material.draw_texture(&card_tex, 300.0, 300.0);
+        select_material.update(is_key_down(KeyCode::Space), delta_time);
+        select_material.draw_texture(&card_tex, 300.0, 300.0);
 
 
         enemy_manager.draw();
