@@ -58,7 +58,7 @@ async fn main() {
             gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32),
             3,
             gen_range(30.0, 60.0),
-            100.0,
+            gen_range(5.0,20.0),
             true
         );
         enemy_manager.add_enemy(enemy);
@@ -95,7 +95,7 @@ async fn main() {
 
         if is_key_down(KeyCode::Space) {
             let (_x, _y) = mouse_position();
-            delta_time = 0.0;
+            delta_time = delta_time / 4.0;
         }
 
         // === Logic / Update ===
@@ -123,7 +123,7 @@ async fn main() {
 
         // enemy
         enemy_manager.update(delta_time,&mut particle_manager);
-        particle_manager.update();
+        particle_manager.update(delta_time);
 
         // === Draw ===
         blue_light.draw(&mut image_buffer);

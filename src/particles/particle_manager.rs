@@ -27,8 +27,7 @@ impl ParticleManager {
         }
     }
 
-    pub fn update(&mut self) {
-        let delta_time = get_frame_time();
+    pub fn update(&mut self,delta_time: f32) {
         for particle in &mut self.particles {
             particle.update(delta_time);
         }
