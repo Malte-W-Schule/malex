@@ -71,31 +71,71 @@ impl Player {
         draw_rectangle(self.x,self.y,5.0,5.0,GREEN)
     }
 }
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn test_player_movement(){
-        println!("Player movement test");
-        let mut player = Player::new(100.0,100.0,50.0,3);
-        println!("{},{}", player.x, player.y);
-        assert_eq!(player.x , 100.0);
-        assert_eq!(player.y , 100.0);
-
-        player.move_player(50.0,50.0,1.0);
-
-        println!("{},{}", player.x, player.y);
-        assert_eq!(player.x , 150.0);
-        assert_eq!(player.y , 150.0);
-
-        player.move_player(-50.0,-50.0,1.0);
-
-        println!("{},{}", player.x, player.y);
-        assert_eq!(player.x , 100.0);
-        assert_eq!(player.y , 100.0);
+    fn test_player_initialization() {
+        let player = Player::new(120.0, 240.0, 50.0, 3);
+        assert_eq!(player.get_player_position(), (120.0, 240.0));
+        assert_eq!(player.health, 3);
+        assert_eq!(player.speed, 50.0);
+        assert_eq!(player.base_speed, 50.0);
     }
 
+    #[test]
+    fn test_player_movement_all_directions() {
+        let mut player = Player::new(100.0, 100.0, 50.0, 3);
 
+        player.move_down(1.0);
+        assert_eq!(player.get_player_position(), (100.0, 150.0));
+
+        player.move_right(1.0);
+        assert_eq!(player.get_player_position(), (150.0, 150.0));
+
+        player.move_up(1.0);
+        assert_eq!(player.get_player_position(), (150.0, 100.0));
+
+        player.move_left(1.0);
+        assert_eq!(player.get_player_position(), (100.0, 100.0));
+    }
+
+    #[test]
+    fn test_player_movement_with_delta_time() {
+        let mut player = Player::new(100.0, 100.0, 100.0, 3);
+
+        // Halber Frame (0.5s) bei Speed 100 -> 50 Pixel
+        player.move_right(0.5);
+        player.move_down(0.25);
+
+        assert_eq!(player.get_player_position(), (150.0, 125.0));
+    }
+
+    #[test]
+    fn test_set_player_position_valid() {
+        let mut player = Player::new(100.0, 100.0, 50.0, 3);
+
+        player.set_player_position(500.0, 300.0);
+        assert_eq!(player.get_player_position(), (500.0, 300.0));
+    }
+
+    #[test]
+    fn test_set_player_position_out_of_bounds_ignored() {
+        let mut player = Player::new(100.0, 100.0, 50.0, 3);
+
+        // Negativ / 0 (da deine Bedingung x > 0.0 prüft)
+        player.set_player_position(-10.0, 200.0);
+        assert_eq!(player.get_player_position(), (100.0, 100.0));
+
+        player.set_player_position(0.0, 0.0);
+        assert_eq!(player.get_player_position(), (100.0, 100.0));
+
+        // Außerhalb der Fensterbreite/-höhe
+        player.set_player_position(WINDOW_WIDTH as f32, 200.0);
+        assert_eq!(player.get_player_position(), (100.0, 100.0));
+
+        player.set_player_position(200.0, WINDOW_HEIGHT as f32 + 50.0);
+        assert_eq!(player.get_player_position(), (100.0, 100.0));
+    }
 }
