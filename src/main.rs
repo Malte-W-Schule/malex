@@ -17,6 +17,7 @@ use crate::enemys::enemy_manager::EnemyManager;
 use particles::particle_manager::ParticleManager;
 use crate::enemys::enemy;
 use crate::particles::particle::Particle;
+use crate::shader_and_light::select_shader::SelectMaterial;
 use crate::util::asset_manager::AssetManager;
 use crate::util::image_buffer::ImageBuffer;
 use crate::util::input_manager::{ InputManager};
@@ -103,7 +104,6 @@ async fn main() {
         // player
 
         // Player Move todo (auslagern?)
-
 
 
         input_manager.update(delta_time,&mut player);
