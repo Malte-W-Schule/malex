@@ -18,6 +18,7 @@ use particles::particle_manager::ParticleManager;
 use crate::util::asset_manager::AssetManager;
 use crate::util::image_buffer::ImageBuffer;
 use crate::util::input_manager::{ InputManager};
+use crate::util::ScreenState::ScreenState;
 
 // === Main ===
 // === Const ===
@@ -62,6 +63,24 @@ async fn main() {
     // Player
     let mut player = Player::new(200.0, 200.0,50.0,3);
 
+    //Settings
+    fn draw_settings() {
+        draw_rectangle(0.0, 0.0, WINDOW_WIDTH as f32, WINDOW_HEIGHT as f32, Color::new(0.0, 0.0, 0.0, 0.6));
+
+        let box_width = 500.0;
+        let box_height = 320.0;
+        let box_x= (WINDOW_WIDTH as f32 - box_width) / 2.0;
+        let box_y = (WINDOW_HEIGHT as f32 - box_height) / 2.0;
+
+        draw_rectangle(box_x, box_y, box_width, box_height, GRAY);
+        draw_rectangle_lines(box_x, box_y, box_width, box_height,3.0,  WHITE);
+
+        draw_text("SETTINGS", box_x + 30.0, box_y + 55.0, 36.0, WHITE);
+        draw_text("- Volume", box_x + 30.0, box_y + 120.0, 26.0, LIGHTGRAY);
+        draw_text("- Graphics", box_x + 30.0, box_y + 165.0, 26.0, LIGHTGRAY);
+        draw_text("Press ESC to resume", box_x + 30.0, box_y + 260.0, 24.0, YELLOW);
+    }
+
 
     // === Loop ===
     loop {
@@ -84,9 +103,11 @@ async fn main() {
 
 
         input_manager.update(delta_time,&mut player);
-        // enemy
-        enemy_manager.update(delta_time,&mut particle_manager);
-        particle_manager.update(delta_time);
+        if(input_manager.get_screen_state() == ScreenState::Playing){
+            // enemy
+            enemy_manager.update(delta_time,&mut particle_manager);
+            particle_manager.update(delta_time);
+        }
 
         // draw background
         image_buffer.draw();
@@ -95,6 +116,10 @@ async fn main() {
 
         enemy_manager.draw();
         player.draw();
+
+        if(input_manager.get_screen_state() == ScreenState::Settings){
+            draw_settings();
+        }
 
 
         //      let spark = PixelSpark::new(player.x,player.y,3.0,3.0,3.0,WHITE,5.0);

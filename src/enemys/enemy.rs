@@ -4,6 +4,7 @@ use macroquad::color::{RED, YELLOW};
 use macroquad::shapes::draw_rectangle;
 use macroquad::rand::gen_range;
 use crate::{WINDOW_HEIGHT, WINDOW_WIDTH};
+use crate::particles::particle::Particle;
 use crate::particles::particle_manager::ParticleManager;
 use crate::particles::pixel_spark::PixelSpark;
 
@@ -16,7 +17,7 @@ pub struct Enemy {
     shot_cooldown: f32,
     current_shot_time: f32,
     speed: f32,
-    particle_type: bool,    // todo change to dynamic
+    particle_type: Vec<Box<dyn Particle>>,   
 }
 
 impl Enemy{
@@ -28,7 +29,7 @@ impl Enemy{
             health,
             shot_cooldown,
             current_shot_time: shot_cooldown,
-            particle_type,
+            particle_type: Vec::<Box<dyn Particle>>::new(),
             target_y: gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32),
             target_x: gen_range((1 + (WINDOW_WIDTH / 8)) as f32, (WINDOW_WIDTH - (WINDOW_WIDTH / 8) - 1) as f32),
         }
@@ -72,7 +73,7 @@ impl Enemy{
 
     pub fn shoot(&mut self,particle_manager: &mut ParticleManager){
 
-        if self.particle_type{
+        if !self.particle_type.is_empty(){
             let pixel_spark = PixelSpark::new(self.x_cord, self.y_cord, gen_range(-50.0,50.0), gen_range(-50.0,50.0), 4.0, RED, 5.0);
             particle_manager.add_particle(Box::new(pixel_spark));
         }
