@@ -1,6 +1,5 @@
-
-
-use macroquad::color::{RED, YELLOW};
+use std::ops::Not;
+use macroquad::color::{GREEN, RED, YELLOW};
 use macroquad::shapes::draw_rectangle;
 use macroquad::rand::gen_range;
 use crate::{WINDOW_HEIGHT, WINDOW_WIDTH};
@@ -17,11 +16,11 @@ pub struct Enemy {
     shot_cooldown: f32,
     current_shot_time: f32,
     speed: f32,
-    particle_type: Vec<Box<dyn Particle>>,   
+    particles: Vec<Box<dyn Particle>>,
 }
 
 impl Enemy{
-    pub fn new(x_cord: f32, y_cord: f32, health: i32,speed: f32, shot_cooldown: f32, particle_type:bool) -> Enemy{
+    pub fn new(x_cord: f32, y_cord: f32, health: i32, speed: f32, shot_cooldown: f32, particles: Vec<Box<dyn Particle>>) -> Enemy{
         Self{
             x_cord,
             y_cord,
@@ -29,7 +28,7 @@ impl Enemy{
             health,
             shot_cooldown,
             current_shot_time: shot_cooldown,
-            particle_type: Vec::<Box<dyn Particle>>::new(),
+            particles,
             target_y: gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32),
             target_x: gen_range((1 + (WINDOW_WIDTH / 8)) as f32, (WINDOW_WIDTH - (WINDOW_WIDTH / 8) - 1) as f32),
         }
@@ -38,11 +37,11 @@ impl Enemy{
     pub fn update(&mut self,delta_time:f32 ,particle_manager: &mut ParticleManager){
 
         if self.current_shot_time < 0.0{
-
             self.shoot(particle_manager);
             self.current_shot_time = self.shot_cooldown;
         }
         self.current_shot_time -= 1.0 * delta_time;
+
 
         // direction vector
         let dir_vec_x = self.target_x - self.x_cord;
@@ -72,31 +71,41 @@ impl Enemy{
     }
 
     pub fn shoot(&mut self,particle_manager: &mut ParticleManager){
-
-        if !self.particle_type.is_empty(){
+        if !self.particles.is_empty(){
             let pixel_spark = PixelSpark::new(self.x_cord, self.y_cord, gen_range(-50.0,50.0), gen_range(-50.0,50.0), 4.0, RED, 5.0);
             particle_manager.add_particle(Box::new(pixel_spark));
         }
     }
 
+    //todo uhm, nich public return für tests etc
+    pub fn return_particle_vec() -> Vec<Box<dyn Particle>>{
+        let mut particles = Vec::<Box<dyn Particle>>::new();
+        let p = PixelSpark::new(0.0,0.0,0.0,0.0, 5.0, GREEN, 5.0);
+        particles.push(Box::new(p));
+        particles
+    }
 
 }
+
 
 
 #[cfg(test)]
 mod tests{
     use super::*;
     use crate::enemys::enemy::Enemy;
-    use crate::enemys::enemy_manager::EnemyManager;
+    use macroquad::prelude::*;
+    
+
 
     #[test]
     fn test_create_enemy(){
-        let enemy = Enemy::new(3.0,2.0,3,3.0,100.0,false);
+
+        let enemy = Enemy::new(3.0,2.0,3,3.0,100.0,Enemy::return_particle_vec());
     }
     #[test]
     fn test_enemy_moves_towards_target() {
 
-        let mut enemy = Enemy::new(0.0, 0.0, 10, 5.0, 100.0, false);
+        let mut enemy = Enemy::new(0.0, 0.0, 10, 5.0, 100.0,Enemy::return_particle_vec() );
         let mut particle_manager = ParticleManager::new();
 
         enemy.target_x = 100.0;
@@ -110,7 +119,7 @@ mod tests{
 
     #[test]
     fn test_enemy_swaps_target_when_close(){
-        let mut enemy = Enemy::new(100.0, 100.0, 10, 1.0, 100.0, false);
+        let mut enemy = Enemy::new(100.0, 100.0, 10, 1.0, 100.0, Enemy::return_particle_vec());
         let mut particle_manager = ParticleManager::new();
         
         enemy.target_x = 102.0;
@@ -125,7 +134,7 @@ mod tests{
 
     #[test]
     fn test_enemy_at_exact_target_does_not_become_nan() {
-        let mut enemy = Enemy::new(100.0, 100.0, 10, 5.0, 100.0, false);
+        let mut enemy = Enemy::new(100.0, 100.0, 10, 5.0, 100.0, Enemy::return_particle_vec());
         let mut particle_manager = ParticleManager::new();
         enemy.target_x = 100.0;
         enemy.target_y = 100.0;

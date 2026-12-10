@@ -5,7 +5,6 @@ varying vec2 uv; //0.0 = 0 ;; 1.0 = 100
 uniform sampler2D Texture;
 uniform float select_threshold; // [0.0-1.0] (spielraum wie breit ramen sein soll (0.0, 1 pixel...)
 
-
 uniform vec3 edge_color;
 
 void main() {

@@ -26,9 +26,9 @@ impl InputManager {
 
         match self.screen_state {
             Titlescreen => {},
-            MainMenu => {},
-            Settings => self.update_settings(delta_time),
-            Playing => self.update_gameplay(delta_time, player),
+            MainMenu    => {},
+            Settings    => self.update_settings(delta_time),
+            Playing     => self.update_gameplay(delta_time, player),
         }
 
     }
@@ -44,35 +44,35 @@ impl InputManager {
         let teleport = is_key_pressed(KeyCode::T);
 
         if up && left{
-            player.set_facing(UPPER_LEFT);
+            player.set_facing(UpperLeft);
         }
         if up && right{
-            player.set_facing(UPPER_RIGHT);
+            player.set_facing(UpperRight);
         }
         if down && right{
-            player.set_facing(DOWN_RIGHT);
+            player.set_facing(DownRight);
         }
         if down && left {
-            player.set_facing(DOWN_LEFT);
+            player.set_facing(DownLeft);
         }
 
         if origin {
             player.set_player_position(WINDOW_WIDTH as f32 / 2.0 ,WINDOW_HEIGHT as f32 /2.0);
         }
         if up {
-            player.set_facing(UP);
+            player.set_facing(Up);
             player.move_up(delta_time);
         }
         if down{
-            player.set_facing(DOWN);
+            player.set_facing(Down);
             player.move_down(delta_time);
         }
         if left {
-            player.set_facing(LEFT);
+            player.set_facing(Left);
             player.move_left(delta_time);
         }
         if right {
-            player.set_facing(RIGHT);
+            player.set_facing(Right);
             player.move_right(delta_time);
         }
         if settings{
@@ -85,7 +85,7 @@ impl InputManager {
         // todo add abilitys? items? save itesm in player? slot 1-4?
     }
 
-    fn update_settings(&mut self,delta_time: f32) {
+    fn update_settings(&mut self,_delta_time: f32) {
         self.switch_screen_state(ScreenState::Settings);
 
 

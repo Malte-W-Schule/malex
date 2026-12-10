@@ -4,8 +4,7 @@ use macroquad::rand::gen_range;
 
 // === Imports ===
 mod enemys;
-use enemys::enemy::Enemy;
-use crate::enemys::enemy_manager::EnemyManager;
+use crate::enemys::enemy::Enemy;
 
 mod player;
 use crate::player::Player;
@@ -14,11 +13,15 @@ mod particles;
 mod shader_and_light;
 mod util;
 
+use crate::enemys::enemy_manager::EnemyManager;
 use particles::particle_manager::ParticleManager;
+use crate::enemys::enemy;
+use crate::particles::particle::Particle;
 use crate::util::asset_manager::AssetManager;
 use crate::util::image_buffer::ImageBuffer;
 use crate::util::input_manager::{ InputManager};
 use crate::util::ScreenState::ScreenState;
+
 
 // === Main ===
 // === Const ===
@@ -47,6 +50,7 @@ async fn main() {
     let mut particle_manager = ParticleManager::new();
     let mut input_manager = InputManager::new();
 
+
     // add 10 enemys
     for _ in 0..10{
         let enemy = Enemy::new(
@@ -54,8 +58,8 @@ async fn main() {
             gen_range((1 + (WINDOW_HEIGHT / 8)) as f32, (WINDOW_HEIGHT - (WINDOW_HEIGHT / 8) - 1) as f32),
             3,
             gen_range(30.0, 60.0),
-            gen_range(5.0,20.0),
-            true
+            gen_range(1.0,5.0),
+            Enemy::return_particle_vec(),
         );
         enemy_manager.add_enemy(enemy);
     }
@@ -103,7 +107,7 @@ async fn main() {
 
 
         input_manager.update(delta_time,&mut player);
-        if(input_manager.get_screen_state() == ScreenState::Playing){
+        if input_manager.get_screen_state() == ScreenState::Playing{
             // enemy
             enemy_manager.update(delta_time,&mut particle_manager);
             particle_manager.update(delta_time);
@@ -117,7 +121,7 @@ async fn main() {
         enemy_manager.draw();
         player.draw();
 
-        if(input_manager.get_screen_state() == ScreenState::Settings){
+        if input_manager.get_screen_state() == ScreenState::Settings{
             draw_settings();
         }
 
@@ -127,8 +131,4 @@ async fn main() {
         next_frame().await;
     }
 }
-
-
-
-
 

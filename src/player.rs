@@ -27,39 +27,39 @@ impl Player {
             base_speed: speed,
             health,
             teleport_distance: 30.0,
-            facing: Direction::UP //TEMPORÄR
+            facing: Direction::Up //todo TEMPORÄR 
         }
     }
 
     pub fn teleport_player(&mut self, x: f32, y: f32) {
 
-        if((x + self.teleport_distance > WINDOW_WIDTH as f32 && self.get_facing() == UP)  ||
+        if((x + self.teleport_distance > WINDOW_WIDTH as f32 && self.get_facing() == Up)  ||
             (x - self.teleport_distance) < 0.0 ||
             (y + self.teleport_distance) > WINDOW_HEIGHT as f32 ||
             (y - self.teleport_distance) < 0.0){
             return;
         }
         match self.facing{
-            UP =>{
+            Up =>{
                 if!(y - self.teleport_distance < 0.0){
                     self.set_player_position(x, y - self.teleport_distance);}
             },
-            UPPER_RIGHT=> {self.set_player_position(x + self.teleport_distance, y + self.teleport_distance);}, 
-            RIGHT =>{
+            UpperRight=> {self.set_player_position(x + self.teleport_distance, y + self.teleport_distance);}, 
+            Right => {self.set_player_position(x + self.teleport_distance, y + self.teleport_distance);
                 if!(x + self.teleport_distance > WINDOW_WIDTH as f32){
                     self.set_player_position(x + self.teleport_distance, y);}
             },
-            DOWN_RIGHT => {self.set_player_position(x + self.teleport_distance, y - self.teleport_distance);},
-            DOWN =>{
+            DownRight => {self.set_player_position(x + self.teleport_distance, y - self.teleport_distance);},
+            Down =>{
                 if!(y + self.teleport_distance > WINDOW_HEIGHT as f32){
                     self.set_player_position(x, y + self.teleport_distance);}
             },
-            DOWN_LEFT => {self.set_player_position(x - self.teleport_distance, y - self.teleport_distance);},
-            LEFT =>{
+            DownLeft => {self.set_player_position(x - self.teleport_distance, y - self.teleport_distance);},
+            Left => {self.set_player_position(x - self.teleport_distance, y + self.teleport_distance);
                 if!(x - self.teleport_distance < 0.0){
                     self.set_player_position(x - self.teleport_distance, y );}
             },
-            UPPER_LEFT => {self.set_player_position(x - self.teleport_distance, y - self.teleport_distance);},
+            UpperLeft => {self.set_player_position(x - self.teleport_distance, y - self.teleport_distance);},
         }
       //todo implement
     }

@@ -36,7 +36,7 @@ impl SelectMaterial {
         }
     }
 
-    pub fn update(&mut self, active: bool, delta_time: f32) {
+    pub fn update(&mut self, active: bool, _delta_time: f32) {
         if active {
             self.select_threshold = 0.1
         } else {
