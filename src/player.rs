@@ -1,6 +1,8 @@
 use macroquad::color::{GREEN};
 use macroquad::shapes::draw_rectangle;
 use crate::{WINDOW_HEIGHT, WINDOW_WIDTH};
+use crate::util::Direction::Direction;
+use crate::util::Direction::Direction::*;
 
 pub struct Player {
 
@@ -10,6 +12,7 @@ pub struct Player {
     base_speed: f32,
     health: i32,
     teleport_distance: f32,
+    facing: Direction
 }
 
 
@@ -24,13 +27,26 @@ impl Player {
             base_speed: speed,
             health,
             teleport_distance: 30.0,
+            facing: Direction::UP //TEMPORÄR
         }
     }
 
     pub fn teleport_player(&mut self, x: f32, y: f32) {
-
+        // edge caes const WITH_ HEIGHT sind public also abgreifbar von überall
+        //WINDOW_HEIGHT
+        //WINDOW_WIDTH
+        match self.facing{
+            UP =>{self.set_player_position(x, y + self.teleport_distance);},
+            UPPER_RIGHT=> {self.set_player_position(x + self.teleport_distance, y + self.teleport_distance);}, 
+            RIGHT => {self.set_player_position(x + self.teleport_distance, y );},
+            DOWN_RIGHT => {self.set_player_position(x + self.teleport_distance, y - self.teleport_distance);},
+            DOWN => {self.set_player_position(x, y - self.teleport_distance);},
+            DOWN_LEFT => {self.set_player_position(x - self.teleport_distance, y - self.teleport_distance);},
+            LEFT => {self.set_player_position(x - self.teleport_distance, y);},
+            UPPER_LEFT => {self.set_player_position(x - self.teleport_distance, y - self.teleport_distance);},
+        }
       //todo implement
-
+        // ohh true smart, wäre auch gut für... move_up down...
     }
 
 

@@ -2,7 +2,7 @@ use macroquad::prelude::*;
 use crate::{WINDOW_HEIGHT, WINDOW_WIDTH};
 use crate::player::Player;
 use crate::util::ScreenState::ScreenState;
-use crate::util::ScreenState::ScreenState::Settings;
+use crate::util::ScreenState::ScreenState::*;
 
 pub struct InputManager {
     screen_state: ScreenState,
@@ -10,7 +10,7 @@ pub struct InputManager {
 
 impl InputManager {
     pub fn new() -> Self {
-        Self { screen_state: ScreenState::Playing } //vorübergehend MainGame
+        Self { screen_state: ScreenState::Playing } //vorübergehend Playing
     }
 
     fn switch_screen_state(&mut self, screen_state: ScreenState) {
@@ -24,15 +24,14 @@ impl InputManager {
     pub fn update(&mut self, delta_time: f32,player: &mut Player) {
 
         match self.screen_state {
-            ScreenState::Titlescreen => {},
-            ScreenState::MainMenu => {},
-            ScreenState::Settings => self.update_settings(delta_time),
-            ScreenState::Playing => self.update_gameplay(delta_time, player),
+            Titlescreen => {},
+            MainMenu => {},
+            Settings => self.update_settings(delta_time),
+            Playing => self.update_gameplay(delta_time, player),
         }
 
     }
 
-    // todo, enum better method name
     fn update_gameplay(&mut self, delta_time: f32,player: &mut Player) {
 
         if is_key_down(KeyCode::K){
@@ -54,7 +53,10 @@ impl InputManager {
         if is_key_pressed(KeyCode::Escape){
             self.switch_screen_state(Settings)
         }
-
+        if is_key_down(KeyCode::T){
+            let player_pos = player.get_player_position();
+            player.teleport_player(player_pos.0, player_pos.1);
+        }
         // todo add abilitys? items? save itesm in player? slot 1-4?
     }
 
