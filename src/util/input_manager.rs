@@ -1,6 +1,7 @@
 use macroquad::prelude::*;
 use crate::{WINDOW_HEIGHT, WINDOW_WIDTH};
 use crate::player::Player;
+use crate::util::Direction::Direction::*;
 use crate::util::ScreenState::ScreenState;
 use crate::util::ScreenState::ScreenState::*;
 
@@ -34,26 +35,50 @@ impl InputManager {
 
     fn update_gameplay(&mut self, delta_time: f32,player: &mut Player) {
 
-        if is_key_down(KeyCode::K){
-            player.set_player_position(WINDOW_WIDTH as f32 / 2.0 ,WINDOW_HEIGHT as f32 /2.0);
+        let up = is_key_down(KeyCode::W);
+        let down = is_key_down(KeyCode::S);
+        let left = is_key_down(KeyCode::A);
+        let right = is_key_down(KeyCode::D);
+        let origin = is_key_pressed(KeyCode::K);
+        let settings = is_key_pressed(KeyCode::Escape);
+        let teleport = is_key_pressed(KeyCode::T);
+
+        if up && left{
+            player.set_facing(UPPER_LEFT);
+        }
+        if up && right{
+            player.set_facing(UPPER_RIGHT);
+        }
+        if down && right{
+            player.set_facing(DOWN_RIGHT);
+        }
+        if down && left {
+            player.set_facing(DOWN_LEFT);
         }
 
-        if is_key_down(KeyCode::W) {
+        if origin {
+            player.set_player_position(WINDOW_WIDTH as f32 / 2.0 ,WINDOW_HEIGHT as f32 /2.0);
+        }
+        if up {
+            player.set_facing(UP);
             player.move_up(delta_time);
         }
-        if is_key_down(KeyCode::S) {
+        if down{
+            player.set_facing(DOWN);
             player.move_down(delta_time);
         }
-        if is_key_down(KeyCode::A) {
+        if left {
+            player.set_facing(LEFT);
             player.move_left(delta_time);
         }
-        if is_key_down(KeyCode::D) {
+        if right {
+            player.set_facing(RIGHT);
             player.move_right(delta_time);
         }
-        if is_key_pressed(KeyCode::Escape){
+        if settings{
             self.switch_screen_state(Settings)
         }
-        if is_key_down(KeyCode::T){
+        if teleport{
             let player_pos = player.get_player_position();
             player.teleport_player(player_pos.0, player_pos.1);
         }

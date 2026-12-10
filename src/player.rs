@@ -32,21 +32,36 @@ impl Player {
     }
 
     pub fn teleport_player(&mut self, x: f32, y: f32) {
-        // edge caes const WITH_ HEIGHT sind public also abgreifbar von überall
-        //WINDOW_HEIGHT
-        //WINDOW_WIDTH
+
+        if((x + self.teleport_distance > WINDOW_WIDTH as f32 && self.get_facing() == UP)  ||
+            (x - self.teleport_distance) < 0.0 ||
+            (y + self.teleport_distance) > WINDOW_HEIGHT as f32 ||
+            (y - self.teleport_distance) < 0.0){
+            return;
+        }
         match self.facing{
-            UP =>{self.set_player_position(x, y + self.teleport_distance);},
+            UP =>{
+                if!(y - self.teleport_distance < 0.0){
+                    self.set_player_position(x, y - self.teleport_distance);}
+            },
             UPPER_RIGHT=> {self.set_player_position(x + self.teleport_distance, y + self.teleport_distance);}, 
-            RIGHT => {self.set_player_position(x + self.teleport_distance, y );},
+            RIGHT =>{
+                if!(x + self.teleport_distance > WINDOW_WIDTH as f32){
+                    self.set_player_position(x + self.teleport_distance, y);}
+            },
             DOWN_RIGHT => {self.set_player_position(x + self.teleport_distance, y - self.teleport_distance);},
-            DOWN => {self.set_player_position(x, y - self.teleport_distance);},
+            DOWN =>{
+                if!(y + self.teleport_distance > WINDOW_HEIGHT as f32){
+                    self.set_player_position(x, y + self.teleport_distance);}
+            },
             DOWN_LEFT => {self.set_player_position(x - self.teleport_distance, y - self.teleport_distance);},
-            LEFT => {self.set_player_position(x - self.teleport_distance, y);},
+            LEFT =>{
+                if!(x - self.teleport_distance < 0.0){
+                    self.set_player_position(x - self.teleport_distance, y );}
+            },
             UPPER_LEFT => {self.set_player_position(x - self.teleport_distance, y - self.teleport_distance);},
         }
       //todo implement
-        // ohh true smart, wäre auch gut für... move_up down...
     }
 
 
@@ -79,6 +94,14 @@ impl Player {
             self.y = y;
 
         }
+    }
+
+    pub fn set_facing(&mut self, facing: Direction) {
+        self.facing = facing;
+    }
+
+    pub fn get_facing(&self) -> Direction {
+        self.facing
     }
 
     pub fn draw(&self)
