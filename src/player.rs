@@ -108,7 +108,6 @@ impl Player {
 mod tests {
     use super::*;
 
-
     #[test]
     fn test_player_initialization() {
         let player = Player::new(120.0, 240.0, 50.0, 3);
@@ -118,25 +117,24 @@ mod tests {
         assert_eq!(player.base_speed, 50.0);
     }
 
-
     #[test]
     fn test_player_teleport(){
         let mut player = Player::new(100.0, 100.0, 50.0, 3);
-        player.facing = Up;
+        player.set_facing(Direction::Up);
         assert_eq!(player.x,100.0);
         assert_eq!(player.y,100.0);
         player.teleport_player();
         assert_eq!(player.x, 100.0);
         assert_eq!(player.y,100.0-player.teleport_distance);
-        player.facing = Down;
+        player.set_facing(Direction::Down);
         player.teleport_player();
         assert_eq!(player.x,100.0);
         assert_eq!(player.y,100.0);
-        player.facing = Left;
+        player.set_facing(Direction::Left);
         player.teleport_player();
         assert_eq!(player.x,100.0-player.teleport_distance);
         assert_eq!(player.y,100.0);
-        player.facing = Right;
+        player.set_facing(Direction::Right);
         player.teleport_player();
         assert_eq!(player.x,100.0);
         assert_eq!(player.y,100.0);
