@@ -1,4 +1,4 @@
-
+use std::hint::select_unpredictable;
 use macroquad::prelude::*;
 use macroquad::rand::gen_range;
 
@@ -17,6 +17,7 @@ use crate::enemys::enemy_manager::EnemyManager;
 use particles::particle_manager::ParticleManager;
 use crate::enemys::enemy;
 use crate::particles::particle::Particle;
+use crate::shader_and_light::disolve_shader::DissolveMaterial;
 use crate::shader_and_light::select_shader::SelectMaterial;
 use crate::util::asset_manager::AssetManager;
 use crate::util::image_buffer::ImageBuffer;
@@ -44,6 +45,10 @@ fn window_conf() -> Conf {
 async fn main() {
 
     // === Setup ===
+
+    // material //todo remove is test
+    let mut selected_material = SelectMaterial::new();
+
     // manager
     let asset_manager = AssetManager::new().await;
     let mut image_buffer = ImageBuffer::new(WINDOW_WIDTH as u16, WINDOW_HEIGHT as u16);
@@ -113,6 +118,14 @@ async fn main() {
         // player
 
         // Player Move todo (auslagern?)
+
+        // todo remove is test
+        if is_key_pressed(KeyCode::E){
+            selected_material.update(1,delta_time);
+        }
+
+        let card_tex = asset_manager.get_texture("card_test");
+        selected_material.draw_texture(card_tex, 300.0, 300.0);
 
 
         input_manager.update(delta_time,&mut player);
