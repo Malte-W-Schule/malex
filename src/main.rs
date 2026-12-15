@@ -69,7 +69,7 @@ async fn main() {
     let mut player = Player::new(200.0, 200.0,50.0,3);
 
     //Settings
-    fn draw_settings() {
+    fn draw_settings( setting:u8) {
         draw_rectangle(0.0, 0.0, WINDOW_WIDTH as f32, WINDOW_HEIGHT as f32, Color::new(0.0, 0.0, 0.0, 0.6));
 
         let box_width = 500.0;
@@ -80,10 +80,19 @@ async fn main() {
         draw_rectangle(box_x, box_y, box_width, box_height, GRAY);
         draw_rectangle_lines(box_x, box_y, box_width, box_height,3.0,  WHITE);
 
+        //todo, refactor (pls)
         draw_text("SETTINGS", box_x + 30.0, box_y + 55.0, 36.0, WHITE);
-        draw_text("- Volume", box_x + 30.0, box_y + 120.0, 26.0, LIGHTGRAY);
-        draw_text("- Graphics", box_x + 30.0, box_y + 165.0, 26.0, LIGHTGRAY);
-        draw_text("Press ESC to resume", box_x + 30.0, box_y + 260.0, 24.0, YELLOW);
+        let selected_color = YELLOW;
+        let other_color = LIGHTGRAY;
+        let mut color = other_color;
+        if setting == 0 {color = selected_color;}
+        draw_text("- Volume", box_x + 30.0, box_y + 120.0, 26.0, color);
+        let mut color = other_color;
+        if setting == 1 {color = selected_color;}
+        draw_text("- Graphics", box_x + 30.0, box_y + 165.0, 26.0, color);
+        let mut color = other_color;
+        if setting == 2 {color = selected_color;}
+        draw_text("Press ESC to resume", box_x + 30.0, box_y + 260.0, 24.0, color);
     }
 
 
@@ -107,10 +116,11 @@ async fn main() {
 
 
         input_manager.update(delta_time,&mut player);
+
         if input_manager.get_screen_state() == ScreenState::Playing{
             // enemy
             enemy_manager.update(delta_time,&mut particle_manager);
-            particle_manager.update(delta_time);
+            particle_manager.update(delta_time); //todo auslagern?
         }
 
         // draw background
@@ -122,7 +132,9 @@ async fn main() {
         player.draw();
 
         if input_manager.get_screen_state() == ScreenState::Settings{
-            draw_settings();
+            draw_settings(input_manager.get_setting());
+            // todo, settings etc drawn auslagern? damit einfacher "veränderbar" ? oder via shader
+            // anzeigen was ausgewählt wurde?
         }
 
 

@@ -58,7 +58,6 @@ impl Player {
         }
       //todo implement
     }
-    
 
     pub fn move_up(&mut self,delta_time: f32) {
         self.y -= self.speed * delta_time;
