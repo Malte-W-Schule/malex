@@ -10,11 +10,12 @@ pub struct SelectMaterial {
     material: Material,
     pub select_threshold: f32,
     pub edge_color: Color,
-    pub selected: i32,
+    pub is_selected: bool,
 }
 
 impl SelectMaterial {
-    pub fn new() -> Self {
+    pub fn new(threshold:f32,color: Color) -> Result<Self, String>  {
+
         let material = load_material(
             ShaderSource::Glsl {
                 vertex: VERTEX_SHADER,
@@ -28,28 +29,27 @@ impl SelectMaterial {
                 ],
                 ..Default::default()
             },
-        )
-            .unwrap();
-
-        Self {
+        ).map_err(|err| err.to_string())?; //fehler abfangen
+        Ok(Self {
             material,
-            select_threshold: 0.1,
-            edge_color: Color::new(1.0, 0.4, 0.0, 1.0),
-            selected: 0,
-        }
+            select_threshold: threshold,
+            edge_color: color,
+            is_selected: false,
+        })
     }
 
-    pub fn update(&mut self, active: i32, _delta_time: f32) {
-        self.selected = (self.selected + active) % 2;
+    pub fn toggle_selected(&mut self) {
+        self.is_selected = !self.is_selected;
     }
 
     pub fn draw_texture(&self, texture: &Texture2D, x: f32, y: f32) {
+        // Die Uniforms werden nur mit den aktuellen Werten des Objekts gesetzt
         self.material.set_uniform("select_threshold", self.select_threshold);
         self.material.set_uniform(
             "edge_color",
             (self.edge_color.r, self.edge_color.g, self.edge_color.b),
         );
-        self.material.set_uniform("selected", self.selected);
+        self.material.set_uniform("selected", if self.is_selected { 1 } else { 0 });
 
         gl_use_material(&self.material);
         draw_texture(texture, x, y, WHITE);

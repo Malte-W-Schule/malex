@@ -47,7 +47,8 @@ async fn main() {
     // === Setup ===
 
     // material //todo remove is test
-    let mut selected_material = SelectMaterial::new();
+    let mut my_selection_material = SelectMaterial::new(0.2, Color::new(1.0, 0.0, 0.0, 1.0))
+        .expect("Konnte das Auswahl-Material nicht initialisieren!");
 
     // manager
     let asset_manager = AssetManager::new().await;
@@ -120,12 +121,12 @@ async fn main() {
         // Player Move todo (auslagern?)
 
         // todo remove is test
-        if is_key_pressed(KeyCode::E){
-            selected_material.update(1,delta_time);
+        if is_key_pressed(KeyCode::Space) {
+            my_selection_material.toggle_selected();
         }
 
         let card_tex = asset_manager.get_texture("card_test");
-        selected_material.draw_texture(card_tex, 300.0, 300.0);
+        my_selection_material.draw_texture(card_tex, 100.0, 100.0);
 
 
         input_manager.update(delta_time,&mut player);
