@@ -31,6 +31,14 @@ impl Player {
         }
     }
 
+    
+    pub fn check_collision(&self,x_min:f32,y_min:f32,x_max:f32,y_max:f32) -> bool {
+        if (self.x > x_min && self.x < x_max) && (self.y > y_min && self.y < y_max) {
+            return true;
+        }
+        false
+    }
+
     pub fn teleport_player(&mut self) {
 
         match self.facing{
